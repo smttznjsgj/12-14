@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/wolves0.png" id="wolves0"]
+
+[ext_resource type="Texture2D" path="res://art/wolves1.png" id="wolves1"]
+
+[ext_resource type="Texture2D" path="res://art/wolves2.png" id="wolves2"]
+
+[ext_resource type="Texture2D" path="res://art/wolves3.png" id="wolves3"]
+
+[ext_resource type="Texture2D" path="res://art/wolves4.png" id="wolves4"]
+
+[ext_resource type="Texture2D" path="res://art/wolves5.png" id="wolves5"]
+
+[ext_resource type="Texture2D" path="res://art/wolves6.png" id="wolves6"]
+
+[ext_resource type="Texture2D" path="res://art/wolves7.png" id="wolves7"]
+
+[ext_resource type="Texture2D" path="res://art/wolves8.png" id="wolves8"]
+
+[ext_resource type="Texture2D" path="res://art/wolves9.png" id="wolves9"]
+
+[ext_resource type="Texture2D" path="res://art/wolves10.png" id="wolves10"]
+
+[ext_resource type="Texture2D" path="res://art/wolves11.png" id="wolves11"]
+
+[ext_resource type="Texture2D" path="res://art/wolves12.png" id="wolves12"]
+
+[ext_resource type="Texture2D" path="res://art/wolves13.png" id="wolves13"]
+
+[ext_resource type="Texture2D" path="res://art/wolves14.png" id="wolves14"]
+
+[ext_resource type="Texture2D" path="res://art/wolves15.png" id="wolves15"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks4.png" id="wintermarks4"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks5.png" id="wintermarks5"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks6.png" id="wintermarks6"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks7.png" id="wintermarks7"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks8.png" id="wintermarks8"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks9.png" id="wintermarks9"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks10.png" id="wintermarks10"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks11.png" id="wintermarks11"]
+
+[resource]
+animations = [
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wolves0") }, { "duration": 1.0, "texture": ExtResource("wolves1") }, { "duration": 1.0, "texture": ExtResource("wolves2") }, { "duration": 1.0, "texture": ExtResource("wolves3") }], "loop": false, "name": &"wolf_brace", "speed": 5.7142857 },
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wolves4") }, { "duration": 1.0, "texture": ExtResource("wolves5") }, { "duration": 1.0, "texture": ExtResource("wolves6") }, { "duration": 1.0, "texture": ExtResource("wolves7") }], "loop": false, "name": &"wolf_pounce", "speed": 16.0000000 },
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wolves8") }, { "duration": 1.0, "texture": ExtResource("wolves9") }, { "duration": 1.0, "texture": ExtResource("wolves10") }, { "duration": 1.0, "texture": ExtResource("wolves11") }], "loop": false, "name": &"coat_brace", "speed": 5.7142857 },
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wolves12") }, { "duration": 1.0, "texture": ExtResource("wolves13") }, { "duration": 1.0, "texture": ExtResource("wolves14") }, { "duration": 1.0, "texture": ExtResource("wolves15") }], "loop": false, "name": &"coat_pounce", "speed": 16.0000000 },
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wintermarks4") }, { "duration": 1.0, "texture": ExtResource("wintermarks5") }, { "duration": 1.0, "texture": ExtResource("wintermarks6") }, { "duration": 1.0, "texture": ExtResource("wintermarks7") }], "loop": false, "name": &"root_warning", "speed": 4.0000000 },
+{ "frames": [{ "duration": 1.0, "texture": ExtResource("wintermarks8") }, { "duration": 1.0, "texture": ExtResource("wintermarks9") }, { "duration": 1.0, "texture": ExtResource("wintermarks10") }, { "duration": 1.0, "texture": ExtResource("wintermarks11") }], "loop": false, "name": &"axe_arc", "speed": 24.0000000 }
+]

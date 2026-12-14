@@ -1,0 +1,207 @@
+文件	图集格号或来源	宽度或音频秒数	高度或采样率	格式
+game/art/cast0.png	source/cast.png #0	313	313	RGBA
+game/art/cast1.png	source/cast.png #1	313	313	RGBA
+game/art/cast10.png	source/cast.png #10	313	313	RGBA
+game/art/cast11.png	source/cast.png #11	313	313	RGBA
+game/art/cast12.png	source/cast.png #12	313	313	RGBA
+game/art/cast13.png	source/cast.png #13	313	313	RGBA
+game/art/cast14.png	source/cast.png #14	313	313	RGBA
+game/art/cast15.png	source/cast.png #15	313	313	RGBA
+game/art/cast2.png	source/cast.png #2	313	313	RGBA
+game/art/cast3.png	source/cast.png #3	313	313	RGBA
+game/art/cast4.png	source/cast.png #4	313	313	RGBA
+game/art/cast5.png	source/cast.png #5	313	313	RGBA
+game/art/cast6.png	source/cast.png #6	313	313	RGBA
+game/art/cast7.png	source/cast.png #7	313	313	RGBA
+game/art/cast8.png	source/cast.png #8	313	313	RGBA
+game/art/cast9.png	source/cast.png #9	313	313	RGBA
+game/art/dawn.png	image_gen	1672	941	RGB
+game/art/forest0.png	source/forest.png #0	313	313	RGBA
+game/art/forest1.png	source/forest.png #1	313	313	RGBA
+game/art/forest10.png	source/forest.png #10	313	313	RGBA
+game/art/forest11.png	source/forest.png #11	313	313	RGBA
+game/art/forest12.png	source/forest.png #12	313	313	RGBA
+game/art/forest13.png	source/forest.png #13	313	313	RGBA
+game/art/forest14.png	source/forest.png #14	313	313	RGBA
+game/art/forest15.png	source/forest.png #15	313	313	RGBA
+game/art/forest2.png	source/forest.png #2	313	313	RGBA
+game/art/forest3.png	source/forest.png #3	313	313	RGBA
+game/art/forest4.png	source/forest.png #4	313	313	RGBA
+game/art/forest5.png	source/forest.png #5	313	313	RGBA
+game/art/forest6.png	source/forest.png #6	313	313	RGBA
+game/art/forest7.png	source/forest.png #7	313	313	RGBA
+game/art/forest8.png	source/forest.png #8	313	313	RGBA
+game/art/forest9.png	source/forest.png #9	313	313	RGBA
+game/art/girl0.png	source/girl.png #0	313	313	RGBA
+game/art/girl1.png	source/girl.png #1	313	313	RGBA
+game/art/girl10.png	source/girl.png #10	313	313	RGBA
+game/art/girl11.png	source/girl.png #11	313	313	RGBA
+game/art/girl12.png	source/girl.png #12	313	313	RGBA
+game/art/girl13.png	source/girl.png #13	313	313	RGBA
+game/art/girl14.png	source/girl.png #14	313	313	RGBA
+game/art/girl15.png	source/girl.png #15	313	313	RGBA
+game/art/girl2.png	source/girl.png #2	313	313	RGBA
+game/art/girl3.png	source/girl.png #3	313	313	RGBA
+game/art/girl4.png	source/girl.png #4	313	313	RGBA
+game/art/girl5.png	source/girl.png #5	313	313	RGBA
+game/art/girl6.png	source/girl.png #6	313	313	RGBA
+game/art/girl7.png	source/girl.png #7	313	313	RGBA
+game/art/girl8.png	source/girl.png #8	313	313	RGBA
+game/art/girl9.png	source/girl.png #9	313	313	RGBA
+game/art/icon.png	source/girl.png #0	313	313	RGBA
+game/art/interface0.png	source/interface.png #0	313	313	RGBA
+game/art/interface1.png	source/interface.png #1	313	313	RGBA
+game/art/interface10.png	source/interface.png #10	313	313	RGBA
+game/art/interface11.png	source/interface.png #11	313	313	RGBA
+game/art/interface12.png	source/interface.png #12	313	313	RGBA
+game/art/interface13.png	source/interface.png #13	313	313	RGBA
+game/art/interface14.png	source/interface.png #14	313	313	RGBA
+game/art/interface15.png	source/interface.png #15	313	313	RGBA
+game/art/interface2.png	source/interface.png #2	313	313	RGBA
+game/art/interface3.png	source/interface.png #3	313	313	RGBA
+game/art/interface4.png	source/interface.png #4	313	313	RGBA
+game/art/interface5.png	source/interface.png #5	313	313	RGBA
+game/art/interface6.png	source/interface.png #6	313	313	RGBA
+game/art/interface7.png	source/interface.png #7	313	313	RGBA
+game/art/interface8.png	source/interface.png #8	313	313	RGBA
+game/art/interface9.png	source/interface.png #9	313	313	RGBA
+game/art/poses0.png	source/poses.png #0	313	313	RGBA
+game/art/poses1.png	source/poses.png #1	313	313	RGBA
+game/art/poses10.png	source/poses.png #10	313	313	RGBA
+game/art/poses11.png	source/poses.png #11	313	313	RGBA
+game/art/poses12.png	source/poses.png #12	313	313	RGBA
+game/art/poses13.png	source/poses.png #13	313	313	RGBA
+game/art/poses14.png	source/poses.png #14	313	313	RGBA
+game/art/poses15.png	source/poses.png #15	313	313	RGBA
+game/art/poses2.png	source/poses.png #2	313	313	RGBA
+game/art/poses3.png	source/poses.png #3	313	313	RGBA
+game/art/poses4.png	source/poses.png #4	313	313	RGBA
+game/art/poses5.png	source/poses.png #5	313	313	RGBA
+game/art/poses6.png	source/poses.png #6	313	313	RGBA
+game/art/poses7.png	source/poses.png #7	313	313	RGBA
+game/art/poses8.png	source/poses.png #8	313	313	RGBA
+game/art/poses9.png	source/poses.png #9	313	313	RGBA
+game/art/room.png	image_gen	1672	941	RGB
+game/art/snow.png	image_gen	1254	1254	RGB
+game/art/title.png	source/v11/title.png	1672	941	RGB
+game/art/trail.png	image_gen	1774	887	RGB
+game/art/village0.png	source/village.png #0	313	313	RGBA
+game/art/village1.png	source/village.png #1	313	313	RGBA
+game/art/village10.png	source/village.png #10	313	313	RGBA
+game/art/village11.png	source/village.png #11	313	313	RGBA
+game/art/village12.png	source/village.png #12	313	313	RGBA
+game/art/village13.png	source/village.png #13	313	313	RGBA
+game/art/village14.png	source/village.png #14	313	313	RGBA
+game/art/village15.png	source/village.png #15	313	313	RGBA
+game/art/village2.png	source/village.png #2	313	313	RGBA
+game/art/village3.png	source/village.png #3	313	313	RGBA
+game/art/village4.png	source/village.png #4	313	313	RGBA
+game/art/village5.png	source/village.png #5	313	313	RGBA
+game/art/village6.png	source/village.png #6	313	313	RGBA
+game/art/village7.png	source/village.png #7	313	313	RGBA
+game/art/village8.png	source/village.png #8	313	313	RGBA
+game/art/village9.png	source/village.png #9	313	313	RGBA
+game/art/visions.png	image_gen	1672	941	RGB
+game/audio/alarm.wav	tools/score.py	1.2	24000	PCM16
+game/audio/bark.wav	tools/score.py	0.48	24000	PCM16
+game/audio/birch.wav	tools/score.py	47.04	24000	PCM16
+game/audio/breath.wav	tools/score.py	1.4	24000	PCM16
+game/audio/chime.wav	tools/score.py	1.2	24000	PCM16
+game/audio/door.wav	tools/score.py	1.3	24000	PCM16
+game/audio/ember.wav	tools/score.py	0.48	24000	PCM16
+game/audio/hearth.wav	tools/score.py	44.16	24000	PCM16
+game/audio/hit.wav	tools/score.py	0.23	24000	PCM16
+game/audio/memory.wav	tools/score.py	56.64	24000	PCM16
+game/audio/mirror.wav	tools/score.py	30.24	24000	PCM16
+game/audio/pick.wav	tools/score.py	1.2	24000	PCM16
+game/audio/pulse.wav	tools/score.py	0.35	24000	PCM16
+game/audio/radio.wav	tools/score.py	20.16	24000	PCM16
+game/audio/root.wav	tools/score.py	0.75	24000	PCM16
+game/audio/show.wav	tools/score.py	1.2	24000	PCM16
+game/audio/step.wav	tools/score.py	0.25	24000	PCM16
+game/audio/street.wav	tools/score.py	51.84	24000	PCM16
+game/audio/swish.wav	tools/score.py	0.31	24000	PCM16
+game/audio/turn.wav	tools/score.py	1.2	24000	PCM16
+game/audio/wind.wav	tools/score.py	24.0	24000	PCM16
+game/audio/wrong.wav	tools/score.py	52.8	24000	PCM16
+game/art/brass.png	source/v11/brass.png	2172	724	RGBA
+game/art/wintermarks0.png	source/v11/wintermarks.png #0	313	313	RGBA
+game/art/wintermarks1.png	source/v11/wintermarks.png #1	314	313	RGBA
+game/art/wintermarks2.png	source/v11/wintermarks.png #2	313	313	RGBA
+game/art/wintermarks3.png	source/v11/wintermarks.png #3	314	313	RGBA
+game/art/wintermarks4.png	source/v11/wintermarks.png #4	313	314	RGBA
+game/art/wintermarks5.png	source/v11/wintermarks.png #5	314	314	RGBA
+game/art/wintermarks6.png	source/v11/wintermarks.png #6	313	314	RGBA
+game/art/wintermarks7.png	source/v11/wintermarks.png #7	314	314	RGBA
+game/art/wintermarks8.png	source/v11/wintermarks.png #8	313	313	RGBA
+game/art/wintermarks9.png	source/v11/wintermarks.png #9	306	313	RGBA
+game/art/wintermarks10.png	source/v11/wintermarks.png #10	320	313	RGBA
+game/art/wintermarks11.png	source/v11/wintermarks.png #11	315	313	RGBA
+game/art/wintermarks12.png	source/v11/wintermarks.png #12	313	314	RGBA
+game/art/wintermarks13.png	source/v11/wintermarks.png #13	314	314	RGBA
+game/art/wintermarks14.png	source/v11/wintermarks.png #14	313	314	RGBA
+game/art/wintermarks15.png	source/v11/wintermarks.png #15	314	314	RGBA
+game/art/wolves0.png	source/v11/wolves.png #0	313	313	RGBA
+game/art/wolves1.png	source/v11/wolves.png #1	314	313	RGBA
+game/art/wolves2.png	source/v11/wolves.png #2	313	313	RGBA
+game/art/wolves3.png	source/v11/wolves.png #3	314	313	RGBA
+game/art/wolves4.png	source/v11/wolves.png #4	313	307	RGBA
+game/art/wolves5.png	source/v11/wolves.png #5	292	307	RGBA
+game/art/wolves6.png	source/v11/wolves.png #6	335	307	RGBA
+game/art/wolves7.png	source/v11/wolves.png #7	314	307	RGBA
+game/art/wolves8.png	source/v11/wolves.png #8	313	298	RGBA
+game/art/wolves9.png	source/v11/wolves.png #9	314	298	RGBA
+game/art/wolves10.png	source/v11/wolves.png #10	310	298	RGBA
+game/art/wolves11.png	source/v11/wolves.png #11	317	298	RGBA
+game/art/wolves12.png	source/v11/wolves.png #12	304	336	RGBA
+game/art/wolves13.png	source/v11/wolves.png #13	291	336	RGBA
+game/art/wolves14.png	source/v11/wolves.png #14	349	336	RGBA
+game/art/wolves15.png	source/v11/wolves.png #15	310	336	RGBA
+game/art/birchland0.png	source/v003/birchland.png #0	313	313	RGBA
+game/art/birchland1.png	source/v003/birchland.png #1	314	313	RGBA
+game/art/birchland2.png	source/v003/birchland.png #2	313	313	RGBA
+game/art/birchland3.png	source/v003/birchland.png #3	314	313	RGBA
+game/art/birchland4.png	source/v003/birchland.png #4	313	314	RGBA
+game/art/birchland5.png	source/v003/birchland.png #5	314	314	RGBA
+game/art/birchland6.png	source/v003/birchland.png #6	313	314	RGBA
+game/art/birchland7.png	source/v003/birchland.png #7	314	314	RGBA
+game/art/birchland8.png	source/v003/birchland.png #8	313	313	RGBA
+game/art/birchland9.png	source/v003/birchland.png #9	314	313	RGBA
+game/art/birchland10.png	source/v003/birchland.png #10	313	313	RGBA
+game/art/birchland11.png	source/v003/birchland.png #11	314	313	RGBA
+game/art/birchland12.png	source/v003/birchland.png #12	313	314	RGBA
+game/art/birchland13.png	source/v003/birchland.png #13	314	314	RGBA
+game/art/birchland14.png	source/v003/birchland.png #14	313	314	RGBA
+game/art/birchland15.png	source/v003/birchland.png #15	314	314	RGBA
+game/art/settlement0.png	source/v003/settlement.png #0	313	313	RGBA
+game/art/settlement1.png	source/v003/settlement.png #1	314	313	RGBA
+game/art/settlement2.png	source/v003/settlement.png #2	313	313	RGBA
+game/art/settlement3.png	source/v003/settlement.png #3	314	313	RGBA
+game/art/settlement4.png	source/v003/settlement.png #4	313	314	RGBA
+game/art/settlement5.png	source/v003/settlement.png #5	314	314	RGBA
+game/art/settlement6.png	source/v003/settlement.png #6	313	314	RGBA
+game/art/settlement7.png	source/v003/settlement.png #7	314	314	RGBA
+game/art/settlement8.png	source/v003/settlement.png #8	313	313	RGBA
+game/art/settlement9.png	source/v003/settlement.png #9	314	313	RGBA
+game/art/settlement10.png	source/v003/settlement.png #10	313	313	RGBA
+game/art/settlement11.png	source/v003/settlement.png #11	314	313	RGBA
+game/art/settlement12.png	source/v003/settlement.png #12	313	314	RGBA
+game/art/settlement13.png	source/v003/settlement.png #13	314	314	RGBA
+game/art/settlement14.png	source/v003/settlement.png #14	313	314	RGBA
+game/art/settlement15.png	source/v003/settlement.png #15	314	314	RGBA
+game/art/strays0.png	source/v003/strays.png #0	313	313	RGBA
+game/art/strays1.png	source/v003/strays.png #1	314	313	RGBA
+game/art/strays2.png	source/v003/strays.png #2	313	313	RGBA
+game/art/strays3.png	source/v003/strays.png #3	314	313	RGBA
+game/art/strays4.png	source/v003/strays.png #4	313	314	RGBA
+game/art/strays5.png	source/v003/strays.png #5	314	314	RGBA
+game/art/strays6.png	source/v003/strays.png #6	313	314	RGBA
+game/art/strays7.png	source/v003/strays.png #7	314	314	RGBA
+game/art/strays8.png	source/v003/strays.png #8	313	313	RGBA
+game/art/strays9.png	source/v003/strays.png #9	314	313	RGBA
+game/art/strays10.png	source/v003/strays.png #10	294	313	RGBA
+game/art/strays11.png	source/v003/strays.png #11	333	313	RGBA
+game/art/strays12.png	source/v003/strays.png #12	313	314	RGBA
+game/art/strays13.png	source/v003/strays.png #13	314	314	RGBA
+game/art/strays14.png	source/v003/strays.png #14	313	314	RGBA
+game/art/strays15.png	source/v003/strays.png #15	314	314	RGBA

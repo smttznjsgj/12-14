@@ -1,0 +1,274 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/player_feel/side_motion.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/player_feel/side_action.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="side_motion_0_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_0_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_0_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_0_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_1_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_1_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_1_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_1_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_2_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_2_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_2_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_2_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_0_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_0_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_0_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_0_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 0, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_1_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_1_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_1_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_1_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 208, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_2_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_2_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_2_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_2_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 416, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_3_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_3_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_3_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_3_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_4_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_4_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_4_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_4_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_5_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_5_1"]
+atlas = ExtResource("1")
+region = Rect2(360, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_5_2"]
+atlas = ExtResource("1")
+region = Rect2(720, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_motion_5_3"]
+atlas = ExtResource("1")
+region = Rect2(1080, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_3_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_3_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_3_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_3_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 624, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_4_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_4_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_4_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_4_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 832, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_5_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_5_1"]
+atlas = ExtResource("2")
+region = Rect2(360, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_5_2"]
+atlas = ExtResource("2")
+region = Rect2(720, 1040, 360, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="side_action_5_3"]
+atlas = ExtResource("2")
+region = Rect2(1080, 1040, 360, 208)
+filter_clip = true
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_0_0")}], "loop": true, "name": &"idle_left", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_1_0")}, {"duration": 1.0, "texture": SubResource("side_motion_1_1")}, {"duration": 1.0, "texture": SubResource("side_motion_1_2")}, {"duration": 1.0, "texture": SubResource("side_motion_1_3")}], "loop": true, "name": &"walk_left", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_2_0")}, {"duration": 1.0, "texture": SubResource("side_motion_2_1")}, {"duration": 1.0, "texture": SubResource("side_motion_2_2")}, {"duration": 1.0, "texture": SubResource("side_motion_2_3")}], "loop": true, "name": &"rush_left", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_0_2")}, {"duration": 1.0, "texture": SubResource("side_motion_0_1")}, {"duration": 1.0, "texture": SubResource("side_motion_0_3")}], "loop": false, "name": &"hurt_left", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_0_0")}, {"duration": 1.0, "texture": SubResource("side_action_0_1")}, {"duration": 1.0, "texture": SubResource("side_action_0_2")}, {"duration": 1.0, "texture": SubResource("side_action_0_3")}], "loop": false, "name": &"idle_hit1_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_0_3")}, {"duration": 1.0, "texture": SubResource("side_action_0_2")}, {"duration": 1.0, "texture": SubResource("side_action_0_1")}, {"duration": 1.0, "texture": SubResource("side_action_0_3")}], "loop": false, "name": &"idle_hit2_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_2_0")}, {"duration": 1.0, "texture": SubResource("side_action_2_1")}, {"duration": 1.0, "texture": SubResource("side_action_2_2")}, {"duration": 1.0, "texture": SubResource("side_action_2_3")}], "loop": false, "name": &"idle_hit3_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_0_0")}, {"duration": 1.0, "texture": SubResource("side_action_0_1")}, {"duration": 1.0, "texture": SubResource("side_action_0_2")}, {"duration": 1.0, "texture": SubResource("side_action_0_3")}], "loop": false, "name": &"walk_hit1_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_0_3")}, {"duration": 1.0, "texture": SubResource("side_action_0_2")}, {"duration": 1.0, "texture": SubResource("side_action_0_1")}, {"duration": 1.0, "texture": SubResource("side_action_0_3")}], "loop": false, "name": &"walk_hit2_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_2_0")}, {"duration": 1.0, "texture": SubResource("side_action_2_1")}, {"duration": 1.0, "texture": SubResource("side_action_2_2")}, {"duration": 1.0, "texture": SubResource("side_action_2_3")}], "loop": false, "name": &"walk_hit3_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_1_0")}, {"duration": 1.0, "texture": SubResource("side_action_1_1")}, {"duration": 1.0, "texture": SubResource("side_action_1_2")}, {"duration": 1.0, "texture": SubResource("side_action_1_3")}], "loop": false, "name": &"rush_hit1_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_1_3")}, {"duration": 1.0, "texture": SubResource("side_action_0_2")}, {"duration": 1.0, "texture": SubResource("side_action_0_1")}, {"duration": 1.0, "texture": SubResource("side_action_0_3")}], "loop": false, "name": &"rush_hit2_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_2_0")}, {"duration": 1.0, "texture": SubResource("side_action_2_1")}, {"duration": 1.0, "texture": SubResource("side_action_2_2")}, {"duration": 1.0, "texture": SubResource("side_action_2_3")}], "loop": false, "name": &"rush_hit3_left", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_3_0")}], "loop": true, "name": &"idle_right", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_4_0")}, {"duration": 1.0, "texture": SubResource("side_motion_4_1")}, {"duration": 1.0, "texture": SubResource("side_motion_4_2")}, {"duration": 1.0, "texture": SubResource("side_motion_4_3")}], "loop": true, "name": &"walk_right", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_5_0")}, {"duration": 1.0, "texture": SubResource("side_motion_5_1")}, {"duration": 1.0, "texture": SubResource("side_motion_5_2")}, {"duration": 1.0, "texture": SubResource("side_motion_5_3")}], "loop": true, "name": &"rush_right", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_motion_3_2")}, {"duration": 1.0, "texture": SubResource("side_motion_3_1")}, {"duration": 1.0, "texture": SubResource("side_motion_3_3")}], "loop": false, "name": &"hurt_right", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_3_0")}, {"duration": 1.0, "texture": SubResource("side_action_3_1")}, {"duration": 1.0, "texture": SubResource("side_action_3_2")}, {"duration": 1.0, "texture": SubResource("side_action_3_3")}], "loop": false, "name": &"idle_hit1_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_3_3")}, {"duration": 1.0, "texture": SubResource("side_action_3_2")}, {"duration": 1.0, "texture": SubResource("side_action_3_1")}, {"duration": 1.0, "texture": SubResource("side_action_3_3")}], "loop": false, "name": &"idle_hit2_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_5_0")}, {"duration": 1.0, "texture": SubResource("side_action_5_1")}, {"duration": 1.0, "texture": SubResource("side_action_5_2")}, {"duration": 1.0, "texture": SubResource("side_action_5_3")}], "loop": false, "name": &"idle_hit3_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_3_0")}, {"duration": 1.0, "texture": SubResource("side_action_3_1")}, {"duration": 1.0, "texture": SubResource("side_action_3_2")}, {"duration": 1.0, "texture": SubResource("side_action_3_3")}], "loop": false, "name": &"walk_hit1_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_3_3")}, {"duration": 1.0, "texture": SubResource("side_action_3_2")}, {"duration": 1.0, "texture": SubResource("side_action_3_1")}, {"duration": 1.0, "texture": SubResource("side_action_3_3")}], "loop": false, "name": &"walk_hit2_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_5_0")}, {"duration": 1.0, "texture": SubResource("side_action_5_1")}, {"duration": 1.0, "texture": SubResource("side_action_5_2")}, {"duration": 1.0, "texture": SubResource("side_action_5_3")}], "loop": false, "name": &"walk_hit3_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_4_0")}, {"duration": 1.0, "texture": SubResource("side_action_4_1")}, {"duration": 1.0, "texture": SubResource("side_action_4_2")}, {"duration": 1.0, "texture": SubResource("side_action_4_3")}], "loop": false, "name": &"rush_hit1_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_4_3")}, {"duration": 1.0, "texture": SubResource("side_action_3_2")}, {"duration": 1.0, "texture": SubResource("side_action_3_1")}, {"duration": 1.0, "texture": SubResource("side_action_3_3")}], "loop": false, "name": &"rush_hit2_right", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("side_action_5_0")}, {"duration": 1.0, "texture": SubResource("side_action_5_1")}, {"duration": 1.0, "texture": SubResource("side_action_5_2")}, {"duration": 1.0, "texture": SubResource("side_action_5_3")}], "loop": false, "name": &"rush_hit3_right", "speed": 12.0}
+]

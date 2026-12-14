@@ -1,0 +1,267 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/hud.gd" id="Hud"]
+
+[ext_resource type="Texture2D" path="res://art/brass.png" id="Plaque"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks0.png" id="Heart"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks1.png" id="Warmth"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks2.png" id="Meat"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks3.png" id="Snow"]
+
+[ext_resource type="Texture2D" path="res://art/wintermarks15.png" id="Ornament"]
+
+[ext_resource type="FontFile" path="res://fonts/NotoSansSC.otf" id="Sans"]
+
+[ext_resource type="FontFile" path="res://fonts/NotoSerifSC.otf" id="Serif"]
+
+[sub_resource type="Gradient" id="GradientTrack"]
+offsets = PackedFloat32Array(0, 0.13, 0.87, 1)
+colors = PackedColorArray(0.61,0.44,0.24,1, 0.13,0.17,0.17,1, 0.19,0.23,0.22,1, 0.5,0.34,0.19,1)
+
+[sub_resource type="GradientTexture2D" id="Track"]
+gradient = SubResource("GradientTrack")
+width = 32
+height = 14
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="GradientFill"]
+offsets = PackedFloat32Array(0, 0.13, 0.77, 1)
+colors = PackedColorArray(0.71,0.61,0.47,1, 1,1,0.9,1, 0.87,0.84,0.75,1, 0.49,0.39,0.32,1)
+
+[sub_resource type="GradientTexture2D" id="Fill"]
+gradient = SubResource("GradientFill")
+width = 32
+height = 14
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[node name="Hud" type="Control"]
+mouse_filter = 2
+visible = false
+script = ExtResource("Hud")
+
+[node name="Survival" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Survival"]
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 357.0
+offset_bottom = 169.0
+mouse_filter = 2
+texture = ExtResource("Plaque")
+expand_mode = 1
+
+[node name="Heart" type="TextureRect" parent="Survival"]
+offset_left = 41.0
+offset_top = 36.0
+offset_right = 76.0
+offset_bottom = 71.0
+mouse_filter = 2
+texture = ExtResource("Heart")
+expand_mode = 1
+
+[node name="WarmthIcon" type="TextureRect" parent="Survival"]
+offset_left = 41.0
+offset_top = 72.0
+offset_right = 76.0
+offset_bottom = 107.0
+mouse_filter = 2
+texture = ExtResource("Warmth")
+expand_mode = 1
+
+[node name="Meat" type="TextureRect" parent="Survival"]
+offset_left = 41.0
+offset_top = 108.0
+offset_right = 76.0
+offset_bottom = 143.0
+mouse_filter = 2
+texture = ExtResource("Meat")
+expand_mode = 1
+
+[node name="Health" type="TextureProgressBar" parent="Survival"]
+offset_left = 85.0
+offset_top = 48.0
+offset_right = 262.0
+offset_bottom = 61.0
+mouse_filter = 2
+max_value = 100.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("Track")
+texture_progress = SubResource("Fill")
+tint_progress = Color(0.85,0.31,0.25,1)
+
+[node name="Warmth" type="TextureProgressBar" parent="Survival"]
+offset_left = 85.0
+offset_top = 84.0
+offset_right = 262.0
+offset_bottom = 97.0
+mouse_filter = 2
+max_value = 100.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("Track")
+texture_progress = SubResource("Fill")
+tint_progress = Color(0.53,0.78,0.85,1)
+
+[node name="HealthText" type="Label" parent="Survival"]
+offset_left = 271.0
+offset_top = 36.0
+offset_right = 324.0
+offset_bottom = 69.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+vertical_alignment = 1
+text = ""
+
+[node name="TemperatureText" type="Label" parent="Survival"]
+offset_left = 271.0
+offset_top = 72.0
+offset_right = 324.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+text = ""
+
+[node name="MeatText" type="Label" parent="Survival"]
+offset_left = 88.0
+offset_top = 108.0
+offset_right = 162.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 0
+vertical_alignment = 1
+text = ""
+
+[node name="EatHint" type="Label" parent="Survival"]
+offset_left = 176.0
+offset_top = 108.0
+offset_right = 271.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Sans")
+theme_override_colors/font_color = Color(0.91,0.77,0.47,1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 0
+vertical_alignment = 1
+text = ""
+
+[node name="Snow" type="TextureRect" parent="Survival"]
+offset_left = 282.0
+offset_top = 111.0
+offset_right = 310.0
+offset_bottom = 139.0
+mouse_filter = 2
+texture = ExtResource("Snow")
+expand_mode = 1
+
+[node name="End00" type="TextureRect" parent="Survival"]
+offset_left = 80.0
+offset_top = 48.0
+offset_right = 92.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1
+
+[node name="End01" type="TextureRect" parent="Survival"]
+offset_left = 257.0
+offset_top = 48.0
+offset_right = 269.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1
+
+[node name="End10" type="TextureRect" parent="Survival"]
+offset_left = 80.0
+offset_top = 84.0
+offset_right = 92.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1
+
+[node name="End11" type="TextureRect" parent="Survival"]
+offset_left = 257.0
+offset_top = 84.0
+offset_right = 269.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1
+
+[node name="Encounter" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Plaque" type="TextureRect" parent="Encounter"]
+offset_left = 413.0
+offset_top = 9.0
+offset_right = 867.0
+offset_bottom = 107.0
+mouse_filter = 2
+texture = ExtResource("Plaque")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Encounter"]
+offset_left = 562.0
+offset_top = 32.0
+offset_right = 718.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Serif")
+theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "永 眠 者"
+
+[node name="Health" type="TextureProgressBar" parent="Encounter"]
+offset_left = 454.0
+offset_top = 69.0
+offset_right = 826.0
+offset_bottom = 80.0
+mouse_filter = 2
+max_value = 600.0
+step = 0.0
+value = 600.0
+nine_patch_stretch = true
+texture_under = SubResource("Track")
+texture_progress = SubResource("Fill")
+tint_progress = Color(0.85,0.31,0.25,1)
+
+[node name="Flourish0" type="TextureRect" parent="Encounter"]
+offset_left = 538.0
+offset_top = 36.0
+offset_right = 561.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1
+
+[node name="Flourish1" type="TextureRect" parent="Encounter"]
+offset_left = 720.0
+offset_top = 36.0
+offset_right = 743.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("Ornament")
+expand_mode = 1

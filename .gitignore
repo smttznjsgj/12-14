@@ -1,0 +1,7 @@
+.DS_Store
+game/.godot/
+game/.godot
+dist/
+*.log
+
+.build-cache/
