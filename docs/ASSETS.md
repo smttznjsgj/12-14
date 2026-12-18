@@ -1,6 +1,20 @@
 # 美术与声音
 
-[逐文件清单](INVENTORY.tsv) 记录原有 184 个 PNG、新增 0.0.8 的 39 个 PNG 和 22 个 WAV 的尺寸、格式或时长。[图像提示词](PROMPTS.md) 保存内置 image_gen 工具使用的 19 组生成提示词。未引入素材商店或外部图库。中文字体随双平台版本分发。Noto Sans SC 和 Noto Serif SC 采用 SIL Open Font License，英文字体优先匹配系统字体。 [Noto CJK](https://github.com/notofonts/noto-cjk) · [字体许可](../game/fonts/OFL-Noto-CJK.txt)
+[逐文件清单](INVENTORY.tsv) 记录原有 184 个 PNG、0.0.8 的 39 个 PNG、0.0.9 新增 100 个 PNG、1 个 OGV 媒体和 22 个 WAV 的尺寸、格式或时长。[图像提示词](PROMPTS.md) 保存内置 image_gen 工具使用的 19 组生成提示词。未引入素材商店或外部图库。中文字体随双平台版本分发。Noto Sans SC 和 Noto Serif SC 采用 SIL Open Font License，英文字体优先匹配系统字体。 [Noto CJK](https://github.com/notofonts/noto-cjk) · [字体许可](../game/fonts/OFL-Noto-CJK.txt)
+
+## 0.0.9 第五批与 UI 运行资源
+
+- 原稿来源：用户提供的 `source/winter09/` 工作母版（含 `接入说明.md`、`生图提示词.md`、各图同名提示词；原图与原提示均未改动）。运行版由切片导入 `game/art/`，裁掉孤立噪点并按实际可见轮廓分格；标题画、四格剧情、论与新现实背景 `room.png`/`dawn.png`、角色头像 `icon.png` 直接接入运行目录。参考样例与玻璃砖不进入画面。
+- 切片资产：`enemy_{h,a,c,t}_0..3`（灰猎犬/棕头犬/雪鸦/寄生白桦各四动作，按行统一画布保持扑出体长与落点一致）；`fx_*` 16 张（赤色斩弧四帧、树根四帧、冰刺/碎冰/爪痕/星芒、雪尘/高光/预警圈/箭头）；`act_*` 9 张 3×3 动作（面朝右，统一 320 画布与脚底锚点，睡/跪/坐不拉高）；`item_*` 17 张（含可领/空宝箱、信箱、灯、收音机、照片、告示、炉子、斧、肉、窗、围巾、白桦、松树、浆果、霜棘、无斧木堆 `logs`）；`arch_*` 16 张建筑按房型主题映射（车站、钟楼、工坊、倒置、破败、孤屋、首领远景）；`foot_sole_0/1` 新脚迹；`ui_*` 21 张（纸板、三行控制条、便签、标题/剧情画、数值条组件等）。
+- UI 复核：`ui_bar_temp_fill` 已重取纯填充段（全列亮度一致，无浅绿尾巴），体温 0/50/100 实际截图匹配；心/温度/肉、冷却与全部敌人/首领血条均使用同一空框与动态裁切填充，肉数用空盒烘出的 × 叠加动态数字。
+
+## 0.0.9 第六批 · 死亡视频与新主菜单资源
+
+- 原稿来源：`美术资源/第二批/死亡画面.mp4`、`死亡画面静帧.png`；`source/winter09/birch_title.png`、`sign_buttons.png`、`title_ink.png`、`death_ink.png`。原稿与参考样例 `主页面.png`、`主页面选中.png` 均未改动；样例只作布局参考，未原样贴入游戏。
+- 透明字标：`title_ink.png` 为「长冬」、`death_ink.png` 为「死亡」，字形已核对无错字；去除外圈近透明噪点并按内容紧裁外透明留白，预乘 alpha 按比例缩放至高度 512，得 `ui_calligraphy.png`（1160×512）与 `ui_death_ink.png`（1189×512），绘制按运行时纹理宽高比等比放置，保留笔锋，无临时字体图。
+- 主页面底板：`birch_title.png`（1672×941，16:9）原样复制为 `ui_birch_title.png`；`source/winter09/接入说明.md` 所记首版 `title` 方案（`title.png` 暗林背景、左侧菜单文字与纸框标题）已由本批 `birch_title.png` 方案替代，`title.png`/`ui_title.png` 仅继续用于结局画面。`birch_title.md` 与 `birch_wide.md` 为最终主界面的两阶段提示词；`sign_buttons.png` 三行分别去噪、紧裁为 `ui_sign_normal/focus/pressed.png`（1024×286–288），保留积雪与铆钉细节。未采用的 4:3 草稿 `birch_study.png`、重复备份 `birch_wide.png`、无对应出图的 `calligraphy.md` 不进入运行资源、不提交推送。
+- 视频离线转换：临时虚拟环境安装 PyPI `imageio-ffmpeg` 提供 ffmpeg，转 `death.ogv`（libtheora q7 + libvorbis q5，1030×772，12.45 秒，17.58 fps，44.1k 立体声）；源音轨实测为 -91 dB 近静音，但仍完整保留为 Vorbis 音轨。首末帧对照确认画面、节奏与时长不变。
+- 静帧/末帧：`死亡画面静帧.png`（3200×2400）居中 960×720 完整保留（不裁人物脸），左右各 160 px 用同帧模糊压暗延展为 `ui_death_backdrop.png`（1280×720，无黑条）；从原片抽取末帧为 `ui_death_end.png`（960×720）用于播完保持末帧与播放异常容错。
 
 ## 0.0.8 画师原稿与运行资源
 

@@ -1,6 +1,12 @@
 extends "res://src/journey.gd"
 
-const DEV_BUTTON=Rect2(1100,652,154,48)
+const DEV_BUTTON=Rect2(1082,656,178,44)
+const TITLE_RECTS=[Rect2(772,224,344,96),Rect2(806,330,344,96),Rect2(778,436,344,96),Rect2(810,542,344,96)]
+const TITLE_TILTS=[-0.05,0.038,-0.03,0.045]
+const DEATH_BTN_RECT=Rect2(804,340,372,52)
+const UI_FONT=preload("res://fonts/NotoSansSC.otf")
+const UI_HEAD=preload("res://fonts/NotoSerifSC.otf")
+const MENU_TITLES={"pause":"暂　停","dead":"死亡","settings":"设　置","load":"篝火记录","keys":"键盘设置","developer":"开发者模式","mapping":"键位映射","confirm":"确认"}
 const LABELS={"left":"向左","right":"向右","up":"向上","down":"向下","attack":"连斩","cast":"回旋投斧","dodge":"闪避","eat":"进食","use":"交互"}
 const SETTINGS={"music":"音乐音量","fx":"环境与音效","full":"全屏显示","calm":"减弱动态","large":"大号字幕","contrast":"高对比预警","repeat":"按住连续挥斧","captions":"环境字幕"}
 var cursor=0
@@ -13,6 +19,9 @@ var menu_keys=[]
 var menu_labels=[]
 var closing=false
 var rt_down=false
+var press_active=false
+var press_time=0.0
+var press_item=""
 
 func setup():
  get_tree().auto_accept_quit=false
@@ -106,6 +115,8 @@ func rebuild_menu():
  cursor=clampi(cursor,0,maxi(0,menu_keys.size()-1))
 
 func disabled(i):
+ if menu_keys[i]=="load" and saves.is_empty(): return true
+ if menu=="title" and menu_keys[i]=="load" and saves.is_empty(): return true
  return (menu_keys[i] in ["load","retry"]) and saves.is_empty()
 
 func switch_menu(to,idx=0):
@@ -133,6 +144,9 @@ func pause_game():
   switch_menu("pause")
 
 func back_to_title():
+ stop_death_video()
+ press_active=false
+ press_item=""
  mode="title"
  story=""
  close_reading()
@@ -153,6 +167,53 @@ func change_setting(key,direction):
  if key=="full": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if prefs.full else DisplayServer.WINDOW_MODE_WINDOWED)
  save_settings()
  rebuild_menu()
+
+func update_death_video(delta):
+ if not death_active: return
+ death_elapsed+=delta
+ var pos=0.0
+ var playing=false
+ if video_player!=null and video_player.stream!=null:
+  playing=video_player.is_playing()
+  pos=maxf(0.0,video_player.get_stream_position())
+ else:
+  death_fallback=true
+ if pos>0.05: death_max_pos=maxf(death_max_pos,pos)
+ if not death_done:
+  if death_video_finished:
+   death_done=true
+  elif not playing and death_max_pos>=DEATH_VIDEO_LENGTH-1.0:
+   death_done=true
+  elif not death_fallback and not playing and death_elapsed>0.30 and pos<0.05:
+   death_fallback=true
+   if video_player!=null: video_player.visible=false
+  elif death_fallback and death_elapsed>=DEATH_VIDEO_LENGTH:
+   death_done=true
+ if death_fallback:
+  pos=minf(death_elapsed,DEATH_VIDEO_LENGTH)
+ if death_done and not death_fallback:
+  pos=DEATH_VIDEO_LENGTH
+ death_progress=clampf(pos/DEATH_VIDEO_LENGTH,0.0,1.0)
+ if not death_menu_ready and (death_done or pos>=DEATH_MENU_AT):
+  death_menu_ready=true
+  press_active=false
+  press_item=""
+  press_time=0.0
+  saves=Archive.list_saves()
+  stack.clear()
+  switch_menu("dead",0)
+  death_menu_alpha=0.0
+  frozen_keys=false
+ if death_menu_ready:
+  death_menu_alpha=minf(1.0,death_menu_alpha+delta/0.45)
+
+func execute_title_choice():
+ if menu!="title" or press_item=="": return
+ var action=press_item
+ press_item=""
+ var idx=menu_keys.find(action)
+ if idx>=0 and disabled(idx): return
+ choose(action)
 
 func choose(key):
  if menu=="keys" and binds.has(key):
@@ -200,14 +261,71 @@ func choose(key):
    save_settings()
    rebuild_menu()
 
+func menu_panel_rect() -> Rect2:
+ var n=menu_keys.size()
+ if menu in ["settings","keys"]:
+  var maxw=0.0
+  for label in menu_labels:
+   maxw=maxf(maxw,UI_FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x)
+  var w=clampf(maxw+196.0,820.0,980.0)
+  var foot=54.0 if menu=="keys" else 8.0
+  var h=64.0+n*40.0+foot+30.0
+  return Rect2(640.0-w*.5,maxf(18.0,(720.0-h)*.5),w,h)
+ if menu=="mapping":
+  return Rect2(170,98,940,524)
+ if menu=="confirm":
+  return Rect2(300,196,680,328)
+ if menu=="load":
+  var rows=maxi(1,n)
+  var h=clampf(110.0+rows*58.0,280.0,620.0)
+  return Rect2(640.0-390.0,(720.0-h)*.5,780, h)
+ if menu=="dead":
+  return Rect2(804,330,372,54+maxi(1,n)*60.0)
+ if menu=="developer":
+  return Rect2(270,196,740,330)
+ if menu=="pause":
+  return Rect2(250,132,780,470)
+ var h=clampf(200.0+n*60.0,360.0,600.0)
+ return Rect2(640.0-380.0,(720.0-h)*.5,760, h)
+
+func menu_plaque_rect() -> Rect2:
+ var p=menu_panel_rect()
+ var words=MENU_TITLES.get(menu,"")
+ var w=clampf(UI_HEAD.get_string_size(words,HORIZONTAL_ALIGNMENT_LEFT,-1,30).x+186.0,250.0,430.0)
+ return Rect2(p.get_center().x-w*.5,p.position.y-26.0,w,54.0)
+
 func item_rect(i):
- if menu=="title": return Rect2(118,313+i*66,344,58)
- if menu=="mapping": return Rect2(393,593,494,50)
- var h=37 if menu in ["settings","keys"] else 64
- var top=153 if menu in ["settings","keys"] else 368-menu_keys.size()*h*.5+25
- return Rect2(393,top+h*i,494,h-2)
+ if menu=="title": return TITLE_RECTS[clampi(i,0,TITLE_RECTS.size()-1)]
+ if menu=="dead": return Rect2(DEATH_BTN_RECT.position.x,DEATH_BTN_RECT.position.y+i*60.0,DEATH_BTN_RECT.size.x,DEATH_BTN_RECT.size.y)
+ if menu=="confirm":
+  var p=menu_panel_rect()
+  var w=196.0
+  var gap=26.0
+  var x=p.get_center().x-(w*2.0+gap)*.5+i*(w+gap)
+  return Rect2(x,p.end.y-94.0,w,52.0)
+ if menu=="mapping":
+  var p=menu_panel_rect()
+  return Rect2(p.get_center().x-140.0,p.end.y-68.0,280,46)
+ var p=menu_panel_rect()
+ var long=menu in ["settings","keys"]
+ var slim=menu in ["load","developer"]
+ var row_h=40.0 if long else (46.0 if slim else 52.0)
+ var gap=0.0 if long else 6.0
+ var row_w=p.size.x-(120.0 if long else 180.0)
+ if not long: row_w=minf(row_w,600.0 if slim else 560.0)
+ var y=p.position.y+58.0+i*(row_h+gap)
+ return Rect2(p.get_center().x-row_w*.5,y,row_w,row_h)
+
+func menu_item_hit(i,pos):
+ if i<0 or i>=menu_keys.size(): return false
+ var r=item_rect(i)
+ if menu=="title":
+  var d=(pos-r.get_center()).rotated(-float(TITLE_TILTS[i%TITLE_TILTS.size()]))
+  return absf(d.x)<=r.size.x*.5 and absf(d.y)<=r.size.y*.5
+ return r.has_point(pos)
 
 func nav(dir):
+ if press_active: return
  if menu_keys.is_empty(): return
  cursor=posmod(cursor+dir,menu_keys.size())
  if disabled(cursor): cursor=posmod(cursor+dir,menu_keys.size())
@@ -216,6 +334,13 @@ func nav(dir):
 func accept_input():
  if menu!="":
   if not disabled(cursor):
+   if menu=="title":
+    if press_active: return
+    press_active=true
+    press_time=0.15
+    press_item=menu_keys[cursor]
+    play("turn",-10)
+    return
    play("turn",-10)
    choose(menu_keys[cursor])
  elif mode=="end" and screen_wait==0: back_to_title()
@@ -239,6 +364,7 @@ func remap_key(code):
 
 func close_game():
  if closing: return
+ stop_death_video()
  closing=true
  set_physics_process(false)
  set_process_input(false)
@@ -257,10 +383,12 @@ func _notification(what):
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and is_physics_processing(): pause_game()
 
 func _input(event):
+ if death_active and not death_menu_ready: return
+ if press_active: return
  if event is InputEventMouseMotion:
   if menu!="" and remap=="":
    for i in menu_keys.size():
-    if item_rect(i).has_point(event.position) and not disabled(i): cursor=i
+    if menu_item_hit(i,event.position) and not disabled(i): cursor=i
   return
  if event is InputEventJoypadMotion:
   if event.axis==JOY_AXIS_TRIGGER_RIGHT:
@@ -305,7 +433,7 @@ func _input(event):
  if menu!="":
   if click:
    for i in menu_keys.size():
-    if item_rect(i).has_point(event.position):
+    if menu_item_hit(i,event.position):
      cursor=i
      accept_input()
      return
@@ -319,6 +447,7 @@ func _input(event):
   if ok or click or code==KEY_SPACE: accept_input()
   return
  if frozen_keys: return
+ if click and handle_scene_click(event.position): return
  for action in BUTTONS:
   if event.is_action_pressed("winter_"+action):
    edges[action]=true
@@ -333,9 +462,16 @@ func tick_game():
  if screen_wait>0: screen_wait-=1
  if notice_t>0 and (menu=="" or menu=="keys"): notice_t-=1
  if frozen_keys and not (holding("attack") or holding("cast") or holding("eat") or holding("use") or holding("dodge")): frozen_keys=false
+ update_death_video(1.0/60.0)
+ if press_active:
+  press_time-=1.0/60.0
+  if press_time<=0.0001:
+   press_active=false
+   press_time=0.0
+   execute_title_choice()
  if menu=="" and mode=="play":
   simulation()
-  if mode=="dead":
+  if mode=="dead" and not death_active:
    stack.clear()
    switch_menu("dead")
  edges.clear()

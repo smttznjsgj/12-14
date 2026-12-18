@@ -11,14 +11,7 @@ var reading_illustration=-1
 var reading_title=""
 @onready var dialogue_timer: Timer=$DialogueTimer
 const ILLUSTRATIONS={"photo":0,"mirror":1,"ruin":2,"broken":0,"stay":3,"double":3}
-const CANOPIES=[
- [],["birchland0","birchland1","birchland2","birchland3","birchland5","forest2","forest5"],
- ["birchland1","birchland3","birchland4","birchland5","forest0"],
- ["birchland0","birchland4","birchland6","birchland7","forest3","forest7"],
- ["birchland1","birchland4","birchland6","birchland7","forest0"],
- ["birchland1","birchland2","birchland5","birchland6","forest5"]
-]
-const PALETTE=[Color.WHITE,Color("f4f7ff"),Color("d5e0ed"),Color("b2b4c8"),Color("c1ccd6"),Color("ffe9d5")]
+const PALETTE=[Color.WHITE,Color("f4f7ff"),Color("dce5f1"),Color("c9cbdc"),Color("d3dbe2"),Color("fff0da")]
 
 func fresh():
  if not Archive.clear_current():
@@ -68,6 +61,7 @@ func restore_snapshot(snap):
  enter(snap.id,snap.loot)
 
 func enter(level,items=[], arrival={}):
+ stop_death_video()
  id=level
  room=Book.ROOMS.get(id,{})
  chapter=0 if id.begins_with("R") else int(id.substr(1,1))
@@ -134,7 +128,7 @@ func enter(level,items=[], arrival={}):
   p=Vector2(236,264)
   spots=[
    {"k":"axe","p":Vector2(153,216)}, {"k":"door","p":Vector2(493,193)},
-   {"k":"cold_stove","p":Vector2(206,207)}, {"k":"frost_window","p":Vector2(340,199)}
+   {"k":"cold_stove","p":Vector2(158,168)}, {"k":"frost_window","p":Vector2(320,150)}
   ]
   face=Vector2.LEFT
   facing_left=true
@@ -341,6 +335,7 @@ func reward_available(spot: Dictionary)->bool:
  return not state.facts.has("reward:"+spot.get("room",id)) and not state.gifts.has(spot.upgrade)
 
 func focus_at():
+ if interaction_locked(): return {}
  var nearest={}
  var best=63.0
  for s in spots:
@@ -369,6 +364,7 @@ func verb(k):
  return "查看"
 
 func interact():
+ if interaction_locked(): return
  var k=target.k
  if reading!="" and reading_k==k and reading_anchor.distance_to(target.p)<.5:
   close_reading()
@@ -426,6 +422,65 @@ func interact():
  reading_left=0
  play("turn",-10)
 
+func begin_death():
+ if death_active: return
+ close_reading()
+ story=""
+ story_t=0
+ moving=false
+ reset_action()
+ edges.clear()
+ frozen_keys=true
+ notice_t=0
+ shake=0.0
+ mode="dead"
+ menu=""
+ death_active=true
+ death_menu_ready=false
+ death_done=false
+ death_video_finished=false
+ death_max_pos=0.0
+ death_menu_alpha=0.0
+ death_elapsed=0.0
+ death_progress=0.0
+ death_fallback=false
+ if video_player!=null and video_player.stream!=null:
+  video_player.visible=true
+  video_player.position=Vector2(160,0)
+  video_player.size=Vector2(960,720)
+  video_player.expand=true
+  video_player.position=Vector2(160,0)
+  video_player.size=Vector2(960,720)
+  video_player.paused=false
+  video_player.volume_db=0.0
+  video_player.stop()
+  video_player.stream_position=0.0
+  video_player.play()
+ else:
+  death_fallback=true
+  if video_player!=null: video_player.visible=false
+
+
+
+func stop_death_video():
+ if video_player!=null:
+  video_player.stop()
+  video_player.visible=false
+  video_player.stream_position=0.0
+  video_player.paused=false
+ death_active=false
+ death_menu_ready=false
+ death_done=false
+ death_video_finished=false
+ death_max_pos=0.0
+ death_menu_alpha=0.0
+ death_elapsed=0.0
+ death_progress=0.0
+ death_fallback=false
+
+func on_death_video_finished():
+ death_video_finished=true
+
 func cut(key,duration):
  close_reading()
  story=key
@@ -460,7 +515,7 @@ func finish_cut():
    mode="end"
    screen_wait=120
    end_text="你真的需要那把斧头吗？"
-  "death": mode="dead"
+  "death": begin_death()
 
 func play_next_dialogue():
  if dialogue_queue.is_empty(): return
@@ -496,6 +551,9 @@ func snow_drift():
   drift={}
 
 func simulation():
+ if interaction_locked():
+  target={}
+  if reading!="": close_reading()
  if story!="":
   story_t+=1
   if story_t>=story_len: finish_cut()
@@ -536,7 +594,7 @@ func simulation():
  fight_step(snow_drift if id=="C1.S" else Callable())
  tier=severity()
  if state.hp==0 or state.heat==0:
-  cut("death",50)
+  begin_death()
   return
  if check_exit(): return
  snow_tint=snow_tint.lerp(PALETTE[chapter],.023)

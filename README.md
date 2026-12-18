@@ -1,6 +1,9 @@
-# 长冬 0.0.8  ·  The Endless Winter
+# 长冬 0.0.9  ·  The Endless Winter
 
-[打开长冬-0.0.8.app](output/长冬-0.0.8.app)
+0.0.9 最终版本地构建产物为 `output/长冬-0.0.9.app`（按仓库约定不入库；在工程根目录运行 `zsh tools/build.command` 可重建并校验签名）。
+
+![长冬 0.0.9 主菜单](docs/screenshots/main-menu.png)
+![长冬 0.0.9 战斗](docs/screenshots/combat.png)
 
 从醒点沿右边雪路走进雪橇场。清完全部波次后霜藤向道路两侧退开，用移动键沿通道进入下一房。有些支路通往奖励房或精英挑战，奖励房靠近宝箱按 **E** 领取一项升级。叙事房可以停下来调查。篝火首次使用回复生命并存档。
 
@@ -15,11 +18,11 @@
 | 调查、领奖、保存 | E | A |
 | 暂停与设置 | Esc | Start |
 
-挥斧全程可按基础速度移动。闪避可以随时打断挥斧。设置里可开启「按住连续挥斧」、减弱动态、高对比预警、大号字幕和键盘重绑。飞斧在外时可走位和闪避，移动能改变回程路径。左下方显示投斧与闪避冷却。倒下后选「重试本房」可恢复入场状态。
+挥斧全程可按基础速度移动。闪避可以随时打断挥斧。设置里可开启「按住连续挥斧」、减弱动态、高对比预警、大号字幕和键盘重绑。飞斧在外时可走位和闪避，移动能改变回程路径。左下方显示投斧与闪避冷却。真实倒下或体温耗尽会立即播放 12.45 秒《死亡画面》视频（4:3 完整居中，静帧铺底，约 8.30 秒起在右侧淡入暗红「死亡」与重试/存档/返回主菜单按钮，播完保持末帧与菜单，不可跳过）；在菜单出现后选「重试本房」可恢复入场状态。
 
 右下角的「开发者模式」可以开关无限血量和无限伤害，也可查看当前键位。无限血量保护生命值，体温照常结算。
 
-应用使用本机临时签名。篝火记录在 `~/Library/Application Support/EndlessWinter/`。0.0.8 沿用 `rooms.sav` 和 `rooms.prev`（v4 快照）。
+应用使用本机临时签名。篝火记录在 `~/Library/Application Support/EndlessWinter/`。0.0.9 沿用 `rooms.sav` 和 `rooms.prev`（v4 快照）。
 
 使用 Godot 4.7.2 打开 [工程](game/project.godot) 按 F5。F6 试斧场仅供旧动作参考。参见 [改进方案](docs/长冬玩法改进方案.md)、[实现规格](SPEC.md)、[交接记录](docs/HANDOFF.md)。每轮先运行 `zsh tools/build.command --next` 备份并递增末位。完成后运行 `zsh tools/build.command`，使用 Godot macOS 导出模板生成 `output/长冬-<版本>.app`。各版备份存放在 `pack/<版本>/`。
 
@@ -32,7 +35,7 @@
 
 一个女孩沿着白桦林里的车辙往东走。雪地上只有她一人的脚印，木屋的烟囱却还冒着烟。
 
-[macOS 应用](dist/长冬-0.03.app)　[macOS ZIP](dist/长冬-0.03-macOS.zip)　[Windows x64 ZIP](dist/长冬-0.03-Windows-x64.zip)　[Godot 工程](game/project.godot)
+历史发行包 `dist/长冬-0.03.app`、`dist/长冬-0.03-macOS.zip`、`dist/长冬-0.03-Windows-x64.zip`（本地历史构建，不入库）　[Godot 工程](game/project.godot)
 
 ![游戏主菜单](docs/preview/title.png)
 

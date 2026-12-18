@@ -15,7 +15,7 @@ game/art/cast6.png	source/cast.png #6	313	313	RGBA
 game/art/cast7.png	source/cast.png #7	313	313	RGBA
 game/art/cast8.png	source/cast.png #8	313	313	RGBA
 game/art/cast9.png	source/cast.png #9	313	313	RGBA
-game/art/dawn.png	image_gen	1672	941	RGB
+game/art/dawn.png	source/winter09/dawn.png	1672	941	RGB
 game/art/forest0.png	source/forest.png #0	313	313	RGBA
 game/art/forest1.png	source/forest.png #1	313	313	RGBA
 game/art/forest10.png	source/forest.png #10	313	313	RGBA
@@ -48,7 +48,7 @@ game/art/girl6.png	source/girl.png #6	313	313	RGBA
 game/art/girl7.png	source/girl.png #7	313	313	RGBA
 game/art/girl8.png	source/girl.png #8	313	313	RGBA
 game/art/girl9.png	source/girl.png #9	313	313	RGBA
-game/art/icon.png	source/girl.png #0	313	313	RGBA
+game/art/icon.png	game/art/hero_front_1_noaxe.png 头像合成	512	512	RGBA
 game/art/interface0.png	source/interface.png #0	313	313	RGBA
 game/art/interface1.png	source/interface.png #1	313	313	RGBA
 game/art/interface10.png	source/interface.png #10	313	313	RGBA
@@ -81,7 +81,7 @@ game/art/poses6.png	source/poses.png #6	313	313	RGBA
 game/art/poses7.png	source/poses.png #7	313	313	RGBA
 game/art/poses8.png	source/poses.png #8	313	313	RGBA
 game/art/poses9.png	source/poses.png #9	313	313	RGBA
-game/art/room.png	image_gen	1672	941	RGB
+game/art/room.png	source/winter09/room.png	1672	941	RGB
 game/art/snow.png	image_gen	1254	1254	RGB
 game/art/title.png	source/v11/title.png	1672	941	RGB
 game/art/trail.png	image_gen	1774	887	RGB
@@ -244,3 +244,104 @@ game/art/ui_search.png	美术资源/搜索键.png（去背景散点裁边缩放�
 game/art/ui_key_e.png	美术资源/E键.png（去背景散点裁边缩放）	497	512	RGBA
 game/art/ui_key_settings.png	美术资源/设置键.png（去背景散点裁边缩放）	507	512	RGBA
 game/art/ui_locator.png	美术资源/定位.png（去背景散点裁边缩放）	346	512	RGBA
+game/art/ui_panel.png	source/winter09/panel.png	1024	621	RGBA
+game/art/ui_btn_normal.png	source/winter09/controls.png 上行	1024	201	RGBA
+game/art/ui_btn_focus.png	source/winter09/controls.png 中行	1024	200	RGBA
+game/art/ui_btn_title.png	source/winter09/controls.png 下行	1024	200	RGBA
+game/art/ui_note.png	source/winter09/note.png	1024	515	RGBA
+game/art/ui_title.png	source/winter09/title.png	1672	941	RGB
+game/art/ui_visions.png	source/winter09/visions.png	1672	941	RGB
+game/art/ui_icon_heart.png	game/art/ui_bars_full.png 切图	160	139	RGBA
+game/art/ui_icon_temp.png	game/art/ui_bars_full.png 切图	93	160	RGBA
+game/art/ui_icon_meat.png	game/art/ui_bars_full.png 切图	160	124	RGBA
+game/art/ui_bar_heart_frame.png	game/art/ui_bars_empty.png 切图	512	93	RGBA
+game/art/ui_bar_heart_fill.png	game/art/ui_bars_full.png 纯填充段	512	72	RGBA
+game/art/ui_bar_temp_frame.png	game/art/ui_bars_empty.png 切图	512	93	RGBA
+game/art/ui_bar_temp_fill.png	game/art/ui_bars_full.png 纯填充段	512	72	RGBA
+game/art/ui_bar_cd_fill.png	game/art/ui_btn_focus.png 内部	512	72	RGBA
+game/art/ui_meat_box.png	game/art/ui_bars_empty.png 切图	320	151	RGBA
+game/art/enemy_h_0.png	source/winter09/enemies.png 第1行第1格（灰猎犬）	256	154	RGBA
+game/art/enemy_h_1.png	source/winter09/enemies.png 第1行第2格（灰猎犬）	256	154	RGBA
+game/art/enemy_h_2.png	source/winter09/enemies.png 第1行第3格（灰猎犬）	256	154	RGBA
+game/art/enemy_h_3.png	source/winter09/enemies.png 第1行第4格（灰猎犬）	256	154	RGBA
+game/art/enemy_a_0.png	source/winter09/enemies.png 第2行第1格（棕头犬）	256	196	RGBA
+game/art/enemy_a_1.png	source/winter09/enemies.png 第2行第2格（棕头犬）	256	196	RGBA
+game/art/enemy_a_2.png	source/winter09/enemies.png 第2行第3格（棕头犬）	256	196	RGBA
+game/art/enemy_a_3.png	source/winter09/enemies.png 第2行第4格（棕头犬）	256	196	RGBA
+game/art/enemy_c_0.png	source/winter09/enemies.png 第3行第1格（雪鸦）	256	205	RGBA
+game/art/enemy_c_1.png	source/winter09/enemies.png 第3行第2格（雪鸦）	256	205	RGBA
+game/art/enemy_c_2.png	source/winter09/enemies.png 第3行第3格（雪鸦）	256	205	RGBA
+game/art/enemy_c_3.png	source/winter09/enemies.png 第3行第4格（雪鸦）	256	205	RGBA
+game/art/enemy_t_0.png	source/winter09/enemies.png 第4行第1格（寄生白桦）	256	223	RGBA
+game/art/enemy_t_1.png	source/winter09/enemies.png 第4行第2格（寄生白桦）	256	223	RGBA
+game/art/enemy_t_2.png	source/winter09/enemies.png 第4行第3格（寄生白桦）	256	223	RGBA
+game/art/enemy_t_3.png	source/winter09/enemies.png 第4行第4格（寄生白桦）	256	223	RGBA
+game/art/fx_slash_0.png	source/winter09/effects.png 第1行第1格	256	256	RGBA
+game/art/fx_slash_1.png	source/winter09/effects.png 第1行第2格	256	256	RGBA
+game/art/fx_slash_2.png	source/winter09/effects.png 第1行第3格	256	256	RGBA
+game/art/fx_slash_3.png	source/winter09/effects.png 第1行第4格	256	256	RGBA
+game/art/fx_roots_0.png	source/winter09/effects.png 第2行第1格	256	256	RGBA
+game/art/fx_roots_1.png	source/winter09/effects.png 第2行第2格	256	256	RGBA
+game/art/fx_roots_2.png	source/winter09/effects.png 第2行第3格	256	256	RGBA
+game/art/fx_roots_3.png	source/winter09/effects.png 第2行第4格	256	256	RGBA
+game/art/fx_ice_dart.png	source/winter09/effects.png 第3行第1格	256	256	RGBA
+game/art/fx_ice_burst.png	source/winter09/effects.png 第3行第2格	256	256	RGBA
+game/art/fx_claw.png	source/winter09/effects.png 第3行第3格	256	256	RGBA
+game/art/fx_hit.png	source/winter09/effects.png 第3行第4格	256	256	RGBA
+game/art/fx_snow.png	source/winter09/effects.png 第4行第1格	256	256	RGBA
+game/art/fx_glow.png	source/winter09/effects.png 第4行第2格	256	256	RGBA
+game/art/fx_warn.png	source/winter09/effects.png 第4行第3格	256	256	RGBA
+game/art/fx_arrow.png	source/winter09/effects.png 第4行第4格	256	256	RGBA
+game/art/act_windup.png	source/winter09/actions.png 第1行第1格（斧头后举）	320	320	RGBA
+game/art/act_slash.png	source/winter09/actions.png 第1行第2格（劈斩）	320	320	RGBA
+game/art/act_slam.png	source/winter09/actions.png 第1行第3格（砸地收势）	320	320	RGBA
+game/art/act_released.png	source/winter09/actions.png 第2行第1格（投斧脱手）	320	320	RGBA
+game/art/act_dash.png	source/winter09/actions.png 第2行第2格（冲刺）	320	320	RGBA
+game/art/act_hurt.png	source/winter09/actions.png 第2行第3格（受伤）	320	320	RGBA
+game/art/act_eat.png	source/winter09/actions.png 第3行第1格（进食）	320	320	RGBA
+game/art/act_kneel.png	source/winter09/actions.png 第3行第2格（跪倒）	320	320	RGBA
+game/art/act_sleep.png	source/winter09/actions.png 第3行第3格（蜷睡）	320	320	RGBA
+game/art/item_chest_closed.png	source/winter09/items.png 第1行第1格	244	227	RGBA
+game/art/item_chest_open.png	source/winter09/items.png 第1行第2格	238	271	RGBA
+game/art/item_mailbox.png	source/winter09/items.png 第1行第3格	166	269	RGBA
+game/art/item_lantern.png	source/winter09/items.png 第1行第4格	172	280	RGBA
+game/art/item_radio.png	source/winter09/items.png 第2行第1格	244	251	RGBA
+game/art/item_photo.png	source/winter09/items.png 第2行第2格	244	240	RGBA
+game/art/item_notice.png	source/winter09/items.png 第2行第3格	262	269	RGBA
+game/art/item_stove.png	source/winter09/items.png 第2行第4格	157	286	RGBA
+game/art/item_axe.png	source/winter09/items.png 第3行第1格	244	246	RGBA
+game/art/item_meat.png	source/winter09/items.png 第3行第2格	247	178	RGBA
+game/art/item_window.png	source/winter09/items.png 第3行第3格	257	260	RGBA
+game/art/item_scarf.png	source/winter09/items.png 第3行第4格	220	258	RGBA
+game/art/item_birch.png	source/winter09/items.png 第4行第1格	207	282	RGBA
+game/art/item_pine.png	source/winter09/items.png 第4行第2格	233	283	RGBA
+game/art/item_berry.png	source/winter09/items.png 第4行第3格	272	237	RGBA
+game/art/item_thorns.png	source/winter09/items.png 第4行第4格	297	159	RGBA
+game/art/item_logs.png	source/winter09/logs.png（无斧木堆）	320	234	RGBA
+game/art/arch_yellow_hut.png	source/winter09/architecture.png 第1行第1格	289	265	RGBA
+game/art/arch_blue_cottage.png	source/winter09/architecture.png 第1行第2格	276	289	RGBA
+game/art/arch_woodshed.png	source/winter09/architecture.png 第1行第3格	291	219	RGBA
+game/art/arch_station.png	source/winter09/architecture.png 第1行第4格	306	283	RGBA
+game/art/arch_burnt.png	source/winter09/architecture.png 第2行第1格	286	267	RGBA
+game/art/arch_mill.png	source/winter09/architecture.png 第2行第2格	300	273	RGBA
+game/art/arch_tall_house.png	source/winter09/architecture.png 第2行第3格	169	304	RGBA
+game/art/arch_red_cabin.png	source/winter09/architecture.png 第2行第4格	301	248	RGBA
+game/art/arch_workshop.png	source/winter09/architecture.png 第3行第1格	301	287	RGBA
+game/art/arch_bell_tower.png	source/winter09/architecture.png 第3行第2格	185	303	RGBA
+game/art/arch_gazebo.png	source/winter09/architecture.png 第3行第3格	248	283	RGBA
+game/art/arch_mansion.png	source/winter09/architecture.png 第3行第4格	303	289	RGBA
+game/art/arch_arch.png	source/winter09/architecture.png 第4行第1格	275	264	RGBA
+game/art/arch_fence.png	source/winter09/architecture.png 第4行第2格	293	156	RGBA
+game/art/arch_ruin.png	source/winter09/architecture.png 第4行第3格	300	240	RGBA
+game/art/arch_warm_home.png	source/winter09/architecture.png 第4行第4格	303	270	RGBA
+game/art/foot_sole_0.png	game/art/foot_sole_0.png 新脚迹剪影	72	120	RGBA
+game/art/foot_sole_1.png	game/art/foot_sole_1.png 新脚迹剪影	72	120	RGBA
+game/art/ui_birch_title.png	source/winter09/birch_title.png（16:9 新主菜单背景）	1672	941	RGB
+game/art/ui_sign_normal.png	source/winter09/sign_buttons.png 第1行（常态）	1024	286	RGBA
+game/art/ui_sign_focus.png	source/winter09/sign_buttons.png 第2行（悬停/选中血渍）	1024	286	RGBA
+game/art/ui_sign_pressed.png	source/winter09/sign_buttons.png 第3行（按下浓血）	1024	288	RGBA
+game/art/ui_calligraphy.png	source/winter09/title_ink.png（紧裁透明留白并等比缩放，核对「长冬」）	1160	512	RGBA
+game/art/ui_death_ink.png	source/winter09/death_ink.png（紧裁透明留白并等比缩放，核对「死亡」）	1189	512	RGBA
+game/art/ui_death_backdrop.png	美术资源/第二批/死亡画面静帧.png 铺底合成（4:3 居中 + 模糊侧边）	1280	720	RGB
+game/art/ui_death_end.png	美术资源/第二批/死亡画面.mp4 末帧（ffmpeg 抽取）	960	720	RGB
+game/art/death.ogv	美术资源/第二批/死亡画面.mp4（临时 imageio-ffmpeg 转 Theora+Vorbis）	1030	772	OGV Theora+Vorbis 12.45s

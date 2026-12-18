@@ -6,6 +6,8 @@ const DEFAULT_KEYS={"left":KEY_A,"right":KEY_D,"up":KEY_W,"down":KEY_S,"attack":
 const BUTTONS={"attack":JOY_BUTTON_X,"cast":-1,"dodge":JOY_BUTTON_B,"eat":JOY_BUTTON_Y,"use":JOY_BUTTON_A}
 const PAD_LABELS={"attack":"X","cast":"RT","dodge":"B","eat":"Y","use":"A"}
 const DEFAULTS={"music":7,"fx":8,"full":false,"calm":false,"large":false,"contrast":false,"repeat":false,"captions":true}
+const DEATH_VIDEO_LENGTH=12.45
+const DEATH_MENU_AT=DEATH_VIDEO_LENGTH*2.0/3.0
 var prefs=DEFAULTS.duplicate()
 var binds=DEFAULT_KEYS.duplicate()
 var pad=false
@@ -44,6 +46,16 @@ var world_origin=Vector2.ZERO
 @onready var camera: Camera2D=$Camera
 @onready var effects_layer: CanvasLayer=$ScreenEffects
 @onready var interface_layer: CanvasLayer=$Interface
+var video_player: VideoStreamPlayer
+var death_active=false
+var death_menu_ready=false
+var death_done=false
+var death_menu_alpha=0.0
+var death_elapsed=0.0
+var death_progress=0.0
+var death_fallback=false
+var death_video_finished=false
+var death_max_pos=0.0
 
 func aim_camera(top_left: Vector2, snap: bool=false):
  var jitter=Vector2.ZERO
@@ -237,7 +249,17 @@ func ray_end(start: Vector2, end: Vector2, padding: float=0.0)->Vector2:
 func effect(q,kind,life=20,power=1.0):
  sparks.append({"p":q,"k":kind,"left":life,"total":life,"power":power})
 
+func interaction_locked() -> bool:
+ if mode!="play" or story!="" or menu!="": return true
+ if chapter==0: return false
+ if id=="C5.B": return true
+ return room.has("waves") and not state.cleared.has(id)
+
+func handle_scene_click(_pos: Vector2) -> bool:
+ return false
+
 func near_meat():
+ if interaction_locked(): return {}
  var best={}
  var closest=46.0
  for item in loot:

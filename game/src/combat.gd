@@ -100,7 +100,7 @@ func player_step():
    if push("attack"): buffered="attack"
    elif push("cast") and cast_cd<=duration-age: buffered="cast"
  elif act=="" and axe.is_empty() and not snare:
-  if push("eat"):
+  if not interaction_locked() and push("eat"):
    var item=near_meat()
    if item.is_empty(): message("靠近肉块再进食",64)
    elif state.heat>=100000: message("现在还不冷",64)
@@ -378,7 +378,7 @@ func advance_ice():
    shard.life=0
   elif not end.is_equal_approx(next):
    shard.life=0
-   effect(end,"dust",12,.48)
+   effect(end,"ice",12,.48)
   shard.p=end
  shots=shots.filter(func(a):return a.life>0)
 

@@ -1,0 +1,5 @@
+## items
+
+ImageGen · eye_sign / tree1 / hero_side_1
+
+Hand inked game asset sheet for this chibi winter survival RPG. Match references' thin rough dark brown outline, watercolor paper, strong flat shapes and simple cel shadows. Muted umber, cream, olive, winter blue, wine red. Square PNG, real transparent background. EXACT 4 columns by 4 rows. All sixteen separate sprites centered in their equal square cells, each sprite entirely inside with generous transparent margins. No text, numerals, grid, backdrop, shadows, or ground. Draw isolated objects from a very slightly elevated angle. No people. Row 1: closed reward treasure chest with brass latch, same chest opened and empty, red postbox, glowing orange lantern. Row 2: antique radio, old family photograph in frame, blank paper tacked to a wooden sign, small cast iron stove. Row 3: single silver wood axe matching last reference, raw meat steak, frosted cabin window, tied red scarf. Row 4: snow-capped bare birch, dark snow-covered pine, red winter berry bush, gnarled frozen thorn vines horizontal barrier.
