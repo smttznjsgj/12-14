@@ -14,13 +14,13 @@ const EMBER=Color("f6ca75")
 const ICE=Color("87c7d8")
 const BLOOD=Color("d94e3e")
 
-func display(snapshot: Dictionary, enemy: Dictionary, cold: int, glows: bool, eat_key: String):
+func display(snapshot: Dictionary, enemy: Dictionary, cold: int, glows: bool, eat_key: String, portions: int):
  health.value=snapshot.hp
  warmth.value=snapshot.heat*.001
  health_text.text=str(snapshot.hp)
  temperature_text.text=str(ceili(warmth.value))+"%"
- meat_text.text="×  "+str(snapshot.meat)
- eat_hint.text=eat_key+"  进食" if snapshot.meat>0 else ""
+ meat_text.text="×  "+str(portions)
+ eat_hint.text=eat_key+"  进食" if portions>0 else ""
  warmth.tint_progress=EMBER if glows else ICE
  snow.modulate.a=.66 if cold==0 else 1.0
  encounter.visible=not enemy.is_empty()

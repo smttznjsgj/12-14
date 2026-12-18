@@ -280,3 +280,15 @@ ROW 1 classic attack, from LEFT to RIGHT columns: 1 knees bent, windup axe high 
 ROW 2 running attack: 1 body leaning forward, one foot raised, axe blade trailing to right loaded for running sweep, 2 deep lunge, long shaft thrust horizontally to LEFT, wide silver blade at far LEFT, trailing foot airborne, 3 low planted left-facing forward follow-through with boots braced blade FAR LEFT, 4 recovering from lunge with blade lifted slightly on left.
 ROW 3 heavy finisher: 1 axe lifted overhead high, 2 giant downward chop hits ground far LEFT, body leans low, 3 both knees bend, pushing weight down onto broad axe blade at ground level to left, 4 hauls axe up from ground with both hands. Make vivid silhouettes with downward weight. Clean transparent between cells, no effects, no streaks, no ground marks or labels.
 ```
+
+## 0.04 雪鸦与回旋斧
+
+内置 ImageGen 原图 `game/art/winter_crow.png`。world.gd 运行时按两行两列读取透明象限，依次为振翅、下拍、落地和飞斧。
+
+Transparent PNG square 2x2 sprite atlas for an original dark fairy tale snowbound action RPG. Four equal square cells WITHOUT grid, one centered isolated sprite per quadrant, within 75 percent of its cell. Hand-painted woodcut pixel art in charcoal navy and ivory with a few sharp icy cyan highlights. Strong readable dark outlines, no ground shadows, no words. Top left: one sinister black raven facing right, pale frost edged wings UP, luminous cyan eye, frozen silver beak. Top right: same flying black snow raven facing right wings DOWN. Bottom left: same perched raven facing right, wings folded, talons. Bottom right: one isolated small rustic woodcutter axe, diagonal dark brown handle with red cloth wrap and bright single silver steel axe head. No background.
+
+## 0.0.7 雪道霜藤
+
+内置 ImageGen 生成透明 PNG。最终素材为 `game/art/vine_barrier.png`。游戏读取有效透明边界，沿横向切成两半，按通道朝向旋转并向两侧收回。
+
+Generate one game prop as an isolated transparent RGBA cutout for a wintry hand-painted 2D action RPG. A dense horizontal braid of thick crooked dormant bramble vines, dark chocolate bark, tightly intertwined woody stems tipped with small sharp brown thorns, intermittent slate blue ice edging and little bright frost caps catching the diffuse overcast light. The whole heap lies flat and very low on the ground. Orthographic near-overhead view, the projection is flat enough to rotate the sprite on the snow in any compass direction. Long and narrow, about 3.7:1 organic bounding box aspect ratio, mostly continuous thickness from end to end with thinner trailing roots and a few broken twigs. Midpoint exactly centered and filled, to be split into two retracting halves by the game. Across the full width of an otherwise transparent wide landscape canvas, with generous clear alpha border on all sides. Tactile painterly bark, clean individual silhouettes readable at 80 game pixels, crisp edges. Do not include terrain, snow floor, cast shadow outside the sprite, background, characters, masonry, posts, lights, doors, decoration, text, border, or tiling.

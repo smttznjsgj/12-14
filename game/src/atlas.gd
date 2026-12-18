@@ -24,44 +24,21 @@ const SIGN_ALTERNATES = {
  "C4.04.S7":["炉边纸条","最后一个醒来的人，记得添柴。\n有一句写得很轻：别让炉子冷下来。"]
 }
 
-# Length in tiles, then [percent along road, kind, lateral offset].
-# Preserve enemy order inside each zone so saves retain stable keys.
-const MAP = {
- "C1.01":[46,[22,"S1",-31],[47,"bundle",26],[72,"smoke",-59],[91,"trail_lamp",37]],
- "C1.02":[70,[8,"S2",27],[25,"stump",-45],[48,"H",-26],[60,"shredded_ribbon",48],[74,"cart",-41],[92,"birch_mark",-42]],
- "C1.03":[74,[8,"S3",-37],[22,"F1",25],[42,"cord",-42],[62,"wood_notice",51],[69,"H",-29],[92,"sled",42]],
- "C1.04":[71,[11,"cart",-44],[33,"boundary",47],[54,"split_branch",-47],[57,"H",32],[77,"S14",-43],[94,"ribbon_fence",46]],
- "C1.05":[57,[14,"smoke",-60],[34,"rowan",49],[59,"H",19],[81,"flag",-41],[96,"boundary",49]],
- "C2.01":[79,[4,"gate",54],[13,"S8",-33],[23,"mailbox",48],[43,"H",10],[46,"milk_churns",49],[64,"porch",-57],[85,"F2",28],[96,"chalk_fence",-51]],
- "C2.02":[98,[12,"shop",-52],[22,"meal",40],[34,"clock",-36],[48,"S4",30],[65,"shed",53],[67,"T",-39],[83,"shelf",50],[96,"bottle_stall",-49]],
- "C2.03":[91,[13,"blue_home",-56],[23,"L",13],[41,"S5",32],[59,"photo",-35],[76,"porch",55],[93,"bench",-49]],
- "C2.04":[96,[8,"pump",-45],[23,"frozen_churn",-52],[26,"H",24],[48,"well",-34],[66,"shelter",51],[84,"radio",14],[96,"S9",-43]],
- "C2.X":[46,[22,"back_stall",50],[49,"clock",-35],[76,"shelf",43],[96,"chest",-38]],
- "C3.01":[96,[9,"mill",-59],[31,"eye",49],[39,"T",-38],[58,"S10",-35],[76,"F3",27],[95,"boundary",-47]],
- "C3.02":[99,[10,"S11",-25],[28,"eye",55],[49,"H",28],[53,"cloth_pin",-52],[70,"inverse",-56],[89,"ghostwindow",41]],
- "C3.03":[88,[11,"broken_pump",44],[29,"inverse",-58],[50,"T",36],[55,"faint_lantern",-48],[74,"blind_tree",-52],[94,"S10",35]],
- "C3.04":[88,[9,"S6",-24],[28,"eye",-56],[52,"ghostwindow",40],[72,"inverse",-52],[92,"gate",47]],
- "C3.X":[49,[25,"inverse",-55],[52,"ghostwindow",28],[76,"chest",-35],[94,"ribbon_fence",43]],
- "C3.05":[58,[12,"stump",-47],[32,"S11",34],[58,"trail_lamp",-45],[84,"mirror",0]],
- "C4.01":[82,[9,"ash_stump",-52],[12,"H",24],[35,"ribbon_fence",-46],[58,"ruin",-35],[79,"chest",38],[95,"burnt_home",-55]],
- "C4.02":[79,[10,"L",8],[29,"broken",14],[45,"meal",-47],[64,"S12",34],[84,"F4",-27],[97,"bundle",42]],
- "C4.03":[86,[15,"boundary",44],[26,"T",-35],[47,"milk_churns",43],[70,"logs",-28],[92,"blue_home",54]],
- "C4.04":[83,[9,"shut_window",-42],[12,"H",24],[36,"stove",-43],[55,"S7",33],[74,"sleep",-13],[93,"burnt_home",53]],
- "C4.X":[50,[16,"ruin",-54],[39,"broken",23],[64,"logs",-32],[86,"stove",36]],
- "C4.05":[68,[14,"S12",32],[36,"window",-45],[59,"bench",45],[83,"stay",0]],
- "C5.01":[96,[8,"cord",-46],[24,"H",26],[28,"faint_lantern",-48],[44,"mill",-56],[64,"T",-39],[69,"little_wicket",50],[85,"S13",33],[96,"gate",51]],
- "C5.02":[87,[11,"S7",-27],[30,"H",24],[31,"chalk_fence",-46],[49,"mailbox",-48],[68,"window",-48],[89,"bench",43]],
- "C5.03":[85,[12,"F5",26],[34,"S15",-34],[53,"porch",48],[67,"home",-60],[75,"meal",-21],[94,"double",0]],
- "C5.B":[40], "R1":[40], "R2":[40]
+const UPGRADES={
+ "dash_range":["长步","闪避距离 +18 像素"],
+ "dash_cycle":["轻履","闪避冷却缩短"],
+ "cast_range":["远斧","投斧距离增加，出手后仍能移动"],
+ "cast_cycle":["快手","投斧接回后更快就绪"],
+ "catch_guard":["护手","接回飞斧后短暂免伤"],
 }
-const V2_LENGTHS = {
- "C1.01":56, "C1.02":84, "C1.03":90, "C1.04":84, "C1.05":80,
- "C2.01":100, "C2.02":114, "C2.03":108, "C2.04":112, "C2.X":56,
- "C3.01":115, "C3.02":121, "C3.03":105, "C3.04":111, "C3.X":59, "C3.05":73,
- "C4.01":99, "C4.02":92, "C4.03":104, "C4.04":99, "C4.X":61, "C4.05":79,
- "C5.01":114, "C5.02":102, "C5.03":98
-}
+
+static func gift_name(key)->String:
+ if UPGRADES.has(key): return UPGRADES[key][0]
+ return ROOMS.get(key,{}).get("gift","")
+
 const FACTS = {
+ "platform":["platform_seen","钟声从车站另一边传来。\n站台上没有人。"],
+ "quiet_home":["quiet_home_seen","门前的雪没有踩过。\n我却记得今晚已经走过这里。"],
  "photo":["photo_seen","照片里的三个人挨得很近。\n只有妈妈的脸，怎么也看不清。"],
  "radio":["radio_heard","收音机停了。\n「外面太冷了，快回家吧。」"],
  "mirror":["mirror_met","「你为什么一定要醒来？」"],
@@ -73,6 +50,7 @@ const FACTS = {
  "double":["home_blocked","饭还热着。妈妈在窗后。\n门前站着的那个人……是我。"]
 }
 const DETAILS = {
+ "platform_note":["车站告示","站台时钟停了。\n末班车的班次被人划了两道线。"],
  "meal":["温汤","汤还冒着热气。\n桌布上绣着我最喜欢的红浆果。"],
  "clock":["停摆的钟","七点十二分。秒针一动不动。\n把耳朵贴上去，却还是能听见走针。"],
  "well":["冻井","井绳绷得很直，木桶卡在冰里。\n底下传来很轻的敲击声。"],
@@ -102,7 +80,6 @@ const DETAILS = {
  "pump":["旧水泵","压柄被冰裹住了。\n桶里结着一层冰，下面困住了几片纸。"],
  "shelter":["钟亭","系钟的细绳垂到一半便不动了。\n底下挂着一个没有日期的小牌。"],
  "back_stall":["摊位背后","帆布内侧缝着一小块木板。\n上面的划痕从十数回了零。"],
- "chest":["旅行箱","锁孔是干净的，箱角却冻进了雪里。\n我拽了一下把手，里面的东西轻轻碰响。"],
  "mill":["废磨坊","木轮每一块叶板都积了雪。\n只有最上面那块还挂着一滴水。"],
  "eye":["枝干上的结","树瘤正对着小路。\n我走到它旁边，才发现朝向从没变过。"],
  "inverse":["倒置的屋檐","屋里的水从门槛流向屋顶。\n有人把门牌也翻了过来。"],
@@ -135,10 +112,27 @@ const ENEMY_LOOKS = {
  "C3.01":1, "C3.03":2, "C4.01":1, "C4.02":0, "C4.03":3,
  "C5.01":2, "C5.02":0
 }
-const EXTEND = {"C2.04":[4,"C2.X","C3.01"],"C3.04":[8,"C3.X","C3.05"],"C4.04":[12,"C4.X","C4.05"]}
-static func after(id:String,kills:int)->String:
- if id=="C1.05" and kills==0: return "R1"
- if EXTEND.has(id):
-  var branch=EXTEND[id]
-  return branch[1] if kills>=branch[0] else branch[2]
- return MAP.keys()[MAP.keys().find(id)+1]
+
+# Stable room IDs. Waves use H hound, T parasite, C crow and A alpha.
+const ROOMS={
+ "C1.00":{"name":"醒点","next":"C1.01","note":"S1","alt":"C1.S","alt_dir":"down"},
+ "C1.S":{"name":"雪沟","next":"R1","note":"S14","cover":[["stump1",213,158,23],["snow_logs",368,238,29]]},
+ "C1.01":{"name":"雪橇场","next":"C1.02","waves":["HH"],"cover":[["snow_rock",321,243,29]]},
+ "C1.02":{"name":"林缘","next":"C2.M","waves":["HHH"],"note":"S2","cover":[["stump1",293,143,20],["snow_rock",384,259,25]],"fire":"F1"},
+ "C2.M":{"name":"无人车站","next":"C2.01","scenery":"mill","observe":[["platform_note",257,173],["radio",430,235]],"beats":["platform"]},
+ "C2.01":{"name":"井院","next":"C2.02","waves":["HHTC"],"note":"photo","cover":[["snow_logs",317,196,32]],"beats":["photo"]},
+ "C2.02":{"name":"钟亭","next":"C3.01","waves":["HHCC"],"note":"radio","cover":[["snow_rock",276,155,21],["snow_logs",373,245,27]],"beats":["radio"],"fire":"F2","alt":"C2.G"},
+ "C2.G":{"name":"雪橇工坊","next":"C3.01","alt":"C2.X","scenery":"shed","offers":["dash_range","dash_cycle"]},
+ "C2.X":{"name":"旧巷","next":"C3.01","waves":["AC"],"note":"mailbox","cover":[["rock",335,228,20]],"gift":"末斧扩大"},
+ "C3.01":{"name":"倒屋","next":"C3.G","waves":["HHT","CC"],"note":"S6","cover":[["rock",258,142,21],["snow_rock",382,247,23]]},
+ "C3.G":{"name":"拾遗小屋","next":"C3.02","scenery":"blue_home","offers":["cast_range","cast_cycle"]},
+ "C3.02":{"name":"镜院","next":"C4.01","waves":["CC","HHT"],"note":"mirror","cover":[["rock",382,142,21],["snow_rock",258,247,23]],"beats":["mirror"],"fire":"F3","alt":"C3.X"},
+ "C3.X":{"name":"倒悬庭院","next":"C4.01","waves":["AT"],"note":"S11","cover":[["stump2",296,212,20]],"gift":"回程增伤"},
+ "C4.01":{"name":"柴棚","next":"C4.02","waves":["HHH","HCC"],"note":"broken","cover":[["snow_logs",268,225,29],["snow_logs",386,136,26]],"beats":["ruin","broken"]},
+ "C4.02":{"name":"冷炉","next":"C4.M","waves":["TCC","HHT"],"note":"sleep","cover":[["snow_rock",340,181,29],["snow_logs",239,259,24]],"beats":["logs","sleep"],"fire":"F4","alt":"C4.G"},
+ "C4.G":{"name":"炉边藏室","next":"C4.M","alt":"C4.X","scenery":"stove","offers":["catch_guard","cast_cycle"]},
+ "C4.M":{"name":"熄灯后的家","next":"C5.03","scenery":"burnt_home","observe":[["window",250,163],["stay",429,234]],"beats":["quiet_home"]},
+ "C4.X":{"name":"记忆回廊","next":"C4.M","waves":["AHC"],"note":"ruin","cover":[["snow_logs",317,241,26]],"gift":"闪避加快"},
+ "C5.03":{"name":"暖窗","next":"C5.B","next_dir":"up","note":"S7","fire":"F5","beats":["stay"]},
+ "C5.B":{"name":"永眠者"},
+}

@@ -1,7 +1,8 @@
 extends RefCounted
 
-const BASE="user://fire"
-const LEVELS={"F1":"C1.03","F2":"C2.01","F3":"C3.01","F4":"C4.02","F5":"C5.03"}
+const BASE="user://rooms"
+const Book=preload("res://src/atlas.gd")
+const LEVELS={"F1":"C1.02","F2":"C2.02","F3":"C3.02","F4":"C4.02","F5":"C5.03"}
 
 static func read_file(path):
  if not FileAccess.file_exists(path): return {}
@@ -14,20 +15,27 @@ static func read_file(path):
  ctx.update(data)
  if ctx.finish()!=digest: return {}
  var snap=bytes_to_var(data)
- if typeof(snap)!=TYPE_DICTIONARY or snap.get("version",0) not in [1,2,3]: return {}
- if not snap.has_all(["fire","state","id","loot","health","time","layout","echo"]): return {}
- if LEVELS.get(snap.fire,"")!=snap.id or not LEVELS.has(snap.fire): return {}
- if snap.version>=2 and (not snap.has("zones") or typeof(snap.zones)!=TYPE_DICTIONARY): return {}
+ if typeof(snap)!=TYPE_DICTIONARY or snap.get("version",0)!=4: return {}
+ if not snap.has_all(["fire","state","id","loot","time"]): return {}
+ if typeof(snap.time)!=TYPE_STRING or typeof(snap.fire)!=TYPE_STRING or typeof(snap.id)!=TYPE_STRING: return {}
+ if not LEVELS.has(snap.fire) or LEVELS[snap.fire]!=snap.id: return {}
  var s=snap.state
- if typeof(s)!=TYPE_DICTIONARY or not s.has_all(["run","hp","heat","meat","light","heavy","eaten","steps","kills","fires","facts","picked","choices"]): return {}
- if s.hp<=0 or s.hp>100 or s.heat<=0 or s.heat>100000 or s.meat<0: return {}
- if not s.fires.has(snap.fire) or (snap.fire!="F1" and s.kills.is_empty()): return {}
+ if typeof(s)!=TYPE_DICTIONARY: return {}
+ for key in ["kills","picked","facts","choices","gifts","fires","cleared"]:
+  if typeof(s.get(key))!=TYPE_DICTIONARY: return {}
+ for key in ["hp","heat","eaten","steps","light","heavy","meat"]:
+  if typeof(s.get(key))!=TYPE_INT or s[key]<0: return {}
+ if not s.has("run") or s.hp<=0 or s.hp>100 or s.heat<=0 or s.heat>100000: return {}
+ if not s.fires.has(snap.fire) or not s.cleared.has(snap.id): return {}
+ for key in s.gifts:
+  if typeof(key)!=TYPE_STRING or Book.gift_name(key).is_empty(): return {}
  for n in s.fires.values():
-  if n<0 or n>1200: return {}
+  if typeof(n)!=TYPE_INT or n<0 or n>1200: return {}
+ if typeof(snap.loot)!=TYPE_ARRAY or snap.loot.size()>1: return {}
  for item in snap.loot:
+  if typeof(item)!=TYPE_DICTIONARY or typeof(item.get("p"))!=TYPE_VECTOR2 or item.get("amount")!=1: return {}
+  if typeof(item.get("uid"))!=TYPE_STRING or not item.p.is_finite(): return {}
   if not s.kills.has(item.uid) or s.picked.has(item.uid): return {}
- for uid in snap.health:
-  if s.kills.has(uid) or snap.health[uid]<=0: return {}
  return snap
 
 static func list_saves():
@@ -51,13 +59,13 @@ static func write_file(snap):
  var d=DirAccess.open("user://")
  var last=read_file(BASE+".sav")
  if not last.is_empty() and last.fire!=snap.fire and last.state.run==snap.state.run:
-  if d.copy("fire.sav","fire.backup")!=OK: return false
-  if d.rename("fire.backup","fire.prev")!=OK: return false
- return d.rename("fire.part","fire.sav")==OK
+  if d.copy("rooms.sav","rooms.backup")!=OK: return false
+  if d.rename("rooms.backup","rooms.prev")!=OK: return false
+ return d.rename("rooms.part","rooms.sav")==OK
 
 static func clear_current():
  var d=DirAccess.open("user://")
- for name in ["fire.sav","fire.prev"]:
+ for name in ["rooms.sav","rooms.prev"]:
   if d.file_exists(name):
    if d.rename(name,name+".old")!=OK: return false
  return true

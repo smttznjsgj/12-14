@@ -205,3 +205,42 @@ game/art/strays12.png	source/v003/strays.png #12	313	314	RGBA
 game/art/strays13.png	source/v003/strays.png #13	314	314	RGBA
 game/art/strays14.png	source/v003/strays.png #14	313	314	RGBA
 game/art/strays15.png	source/v003/strays.png #15	314	314	RGBA
+game/art/tree1.png	美术资源/树1.png（去背景散点裁边缩放）	191	320	RGBA
+game/art/tree2.png	美术资源/树2.png（去背景散点裁边缩放）	187	320	RGBA
+game/art/tree3.png	美术资源/树3.png（去背景散点裁边缩放）	246	320	RGBA
+game/art/snow_logs.png	美术资源/积雪树堆.png（去背景散点裁边缩放）	320	216	RGBA
+game/art/snow_pile.png	美术资源/积雪.png（去背景散点裁边缩放）	320	255	RGBA
+game/art/rock.png	美术资源/石头1.png（去背景散点裁边缩放）	320	229	RGBA
+game/art/snow_rock.png	美术资源/积雪石头.png（去背景散点裁边缩放）	263	320	RGBA
+game/art/stump1.png	美术资源/积雪树桩.png（去背景散点裁边缩放）	320	227	RGBA
+game/art/stump2.png	美术资源/积雪树桩2.png（去背景散点裁边缩放）	320	298	RGBA
+game/art/grass1.png	美术资源/草1.png（去背景散点裁边缩放）	257	320	RGBA
+game/art/grass2.png	美术资源/草2.png（去背景散点裁边缩放）	302	320	RGBA
+game/art/eye_sign.png	美术资源/奇怪的牌子.png（去背景散点裁边缩放）	205	320	RGBA
+game/art/campfire.png	美术资源/篝火.png（去背景散点裁边缩放）	262	320	RGBA
+game/art/ice1.png	美术资源/冰面方块1.png（去背景散点裁边缩放）	286	320	RGBA
+game/art/ice2.png	美术资源/冰面方块2.png（去背景散点裁边缩放）	320	317	RGBA
+game/art/snowfield.png	美术资源/地图背景纹理.png（缩放）	1024	768	RGBA
+game/art/hero_front_1.png	美术资源/正面走路1.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_front_1_noaxe.png	美术资源/正面走路1.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_front_2.png	美术资源/正面走路2.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_front_2_noaxe.png	美术资源/正面走路2.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_front_3.png	美术资源/正面走路3.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_front_3_noaxe.png	美术资源/正面走路3.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_1.png	美术资源/背面走路1.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_1_noaxe.png	美术资源/背面走路1.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_2.png	美术资源/背面走路2.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_2_noaxe.png	美术资源/背面走路2.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_3.png	美术资源/背面走路3.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_back_3_noaxe.png	美术资源/背面走路3.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_side_1.png	美术资源/侧面走路1.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_side_1_noaxe.png	美术资源/侧面走路1.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/hero_side_2.png	美术资源/侧面走路2.png（含斧，双脚中心锚定）	640	480	RGBA
+game/art/hero_side_2_noaxe.png	美术资源/侧面走路2.png（局部去斧蒙版，双脚中心锚定）	640	480	RGBA
+game/art/ui_popup.png	美术资源/弹窗.png（白底JPEG外边连通去白）	1024	200	RGBA
+game/art/ui_bars_full.png	美术资源/数值条.png（去背景散点裁边缩放）	1017	667	RGBA
+game/art/ui_bars_empty.png	美术资源/数值条空.png（去背景散点裁边缩放）	1017	667	RGBA
+game/art/ui_search.png	美术资源/搜索键.png（去背景散点裁边缩放）	512	490	RGBA
+game/art/ui_key_e.png	美术资源/E键.png（去背景散点裁边缩放）	497	512	RGBA
+game/art/ui_key_settings.png	美术资源/设置键.png（去背景散点裁边缩放）	507	512	RGBA
+game/art/ui_locator.png	美术资源/定位.png（去背景散点裁边缩放）	346	512	RGBA

@@ -1,6 +1,15 @@
 # 美术与声音
 
-[逐文件清单](INVENTORY.tsv) 记录 184 个 PNG 和 22 个 WAV 的尺寸、格式或时长。[图像提示词](PROMPTS.md) 保存内置 image_gen 工具使用的 19 组生成提示词。未引入素材商店或外部图库。中文字体随双平台版本分发。Noto Sans SC 和 Noto Serif SC 采用 SIL Open Font License，英文字体优先匹配系统字体。 [Noto CJK](https://github.com/notofonts/noto-cjk) · [字体许可](../game/fonts/OFL-Noto-CJK.txt)
+[逐文件清单](INVENTORY.tsv) 记录原有 184 个 PNG、新增 0.0.8 的 39 个 PNG 和 22 个 WAV 的尺寸、格式或时长。[图像提示词](PROMPTS.md) 保存内置 image_gen 工具使用的 19 组生成提示词。未引入素材商店或外部图库。中文字体随双平台版本分发。Noto Sans SC 和 Noto Serif SC 采用 SIL Open Font License，英文字体优先匹配系统字体。 [Noto CJK](https://github.com/notofonts/noto-cjk) · [字体许可](../game/fonts/OFL-Noto-CJK.txt)
+
+## 0.0.8 画师原稿与运行资源
+
+- 本轮新美术全部来自用户提供的画师原稿目录 `美术资源/`（位于工程资源根之外，原图未改动）。`游戏中菜单示例.png`、`暂停ui示例.png`、`暂停页面示例.png` 三张示例不进入 `game/art`，也不被游戏引用。
+- 处理脚本仅在临时目录运行：按 alpha≥32 提取主连通域（草 1 保留三簇，数值条保留各 UI 元素），膨胀 4 px 保留抗锯齿软边，去掉外围低透明雾点与孤立散点，裁透明边，按预乘 alpha 的 LANCZOS 合理缩放并无损保存 PNG；再向外做颜色渗色避免缩放白边。`弹窗.png` 实为白底 JPEG，改为从外边连通去白，保留内纸色与边缘透明过渡。
+- 新增运行时图 39 张（逐文件尺寸见 [清单](INVENTORY.tsv)）：
+  - 角色 `hero_{front,back}_{1..3}`、`hero_side_{1,2}` 及对应 `_noaxe` 共 16 张。原稿正背各 3 帧、侧面 2 帧（原侧朝左）。统一放入 640×480 画布，双脚中心锚定在 (320,430)，斧头不计入脚点；去斧版本用局部多边形/色域蒙版，背面横跨背部的斧柄用局部扩散补全，供投斧离手、现实未拿斧和首领投斧离手时使用。
+  - 场景 `tree1`、`tree2`、`tree3`、`snow_logs`、`snow_pile`、`rock`、`snow_rock`、`stump1`、`stump2`、`grass1`、`grass2`、`eye_sign`、`campfire`、`ice1`、`ice2`、`snowfield`（1024×768）。其中 3 树混入旧树池；雪堆/雪树堆/石/雪石/双树桩/双草按章节区域融入边界与通道；`eye_sign` 仅用于真实路牌，`campfire` 仅用于真实火点；`snowfield` 作为梦境雪地底纹并按章节调色；`ice1/ice2` 按章节铺边。
+  - UI 备用 `ui_popup`、`ui_bars_full`、`ui_bars_empty`、`ui_search`、`ui_key_e`、`ui_key_settings`、`ui_locator` 已加载进 `art` 字典但未改界面排版，供下一批使用。
 
 ## 原画到游戏资源
 
