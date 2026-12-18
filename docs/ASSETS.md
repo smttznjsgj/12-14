@@ -2,6 +2,11 @@
 
 [逐文件清单](INVENTORY.tsv) 记录原有 184 个 PNG、0.0.8 的 39 个 PNG、0.0.9 新增 100 个 PNG、1 个 OGV 媒体和 22 个 WAV 的尺寸、格式或时长。[图像提示词](PROMPTS.md) 保存内置 image_gen 工具使用的 19 组生成提示词。未引入素材商店或外部图库。中文字体随双平台版本分发。Noto Sans SC 和 Noto Serif SC 采用 SIL Open Font License，英文字体优先匹配系统字体。 [Noto CJK](https://github.com/notofonts/noto-cjk) · [字体许可](../game/fonts/OFL-Noto-CJK.txt)
 
+## 0.0.10 旧分片复用
+
+- 0.1.1 未新增或修改原始美术文件；开发者开关、标题/设置排版与倒置界面均复用既有手绘贴图（`ui_btn_*`、`ui_sign_*`、`ui_calligraphy`、`ui_panel`、`ui_key_settings` 等）。
+- 本轮未新增原始美术文件或修改既有图片；外围布景按房间主题复用已导入的同风格切片：`birchland12`（雪橇场低雪橇、雪橇工坊雪橇）、`village5`（井院水井）、`settlement4`（旧巷错落屋檐之一）、`settlement6`（钟亭独立亭钟）。其余布景继续使用 `arch_*`、`item_*`、`tree*`、`snow_*`、`rock`、`stump*`、`grass*` 及工程内代码绘制手法（侧坡、站台/轨道、檐廊、炉墙、窗影、滑痕、暖光晕）。
+
 ## 0.0.9 第五批与 UI 运行资源
 
 - 原稿来源：用户提供的 `source/winter09/` 工作母版（含 `接入说明.md`、`生图提示词.md`、各图同名提示词；原图与原提示均未改动）。运行版由切片导入 `game/art/`，裁掉孤立噪点并按实际可见轮廓分格；标题画、四格剧情、论与新现实背景 `room.png`/`dawn.png`、角色头像 `icon.png` 直接接入运行目录。参考样例与玻璃砖不进入画面。

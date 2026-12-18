@@ -2,7 +2,8 @@ extends "res://src/base.gd"
 
 # Wind-up, active steps, total steps, range, angle, damage.
 const COMBO=[[4,5,17,41,112,10],[4,5,17,44,128,12],[6,6,27,49,146,18]]
-const DUR={"roll":20,"eat":36,"hurt":15}
+const DUR={"roll":12,"eat":36,"hurt":15}
+const ROLL_BUFFER_STEPS=3
 const STRIKES={
  "light":[30,6,54,34,100,10],
  "heavy":[60,9,78,52,150,18],
@@ -52,12 +53,14 @@ func attack_direction():
    dir=delta_pos.normalized()
  return dir
 
-func roll_cooldown()->int:
- if state.gifts.has("C4.X"): return 38
- return 44 if state.gifts.has("dash_cycle") else 54
+func roll_immune_start()->int:
+ return 1 if state.gifts.has("dash_cycle") else 2
+
+func roll_immune_end()->int:
+ return 11 if state.gifts.has("C4.X") else 10
 
 func throw_cooldown()->int:
- return 48 if state.gifts.has("cast_cycle") else 72
+ return 48 if state.gifts.has("cast_cycle") else 60
 
 func roll_speed()->float:
  return 5.5 if state.gifts.has("dash_range") else 4.0
@@ -67,7 +70,6 @@ func player_step():
  var v=motion()
  if v!=Vector2.ZERO: move_face=v
  immune=maxi(0,immune-1)
- dodge_cd=maxi(0,dodge_cd-1)
  cast_cd=maxi(0,cast_cd-1)
  snare=maxi(0,snare-1)
  heal_t=maxi(0,heal_t-1)
@@ -87,15 +89,25 @@ func player_step():
     break
  if act=="" and v!=Vector2.ZERO: face=move_face
  var cancel=act in ["","slash"] or (act=="eat" and age<24)
- if (push("dodge") or queued=="roll" or buffered=="roll") and cancel and dodge_cd==0 and snare==0:
+ if (push("dodge") or queued=="roll" or buffered=="roll") and cancel and snare==0:
   reset_action("roll")
   chain_left=0
-  dodge_cd=roll_cooldown()
   face=move_face
   play("swish",-13)
- elif act=="slash" or (act!="" and age>=duration-6):
+ elif act=="slash":
+  if buffered=="":
+   if push("attack"): buffered="attack"
+   elif push("cast") and cast_cd<=duration-age: buffered="cast"
+ elif act=="roll":
+  # Fresh taps in the short tail only; a new dodge has priority and holding never repeats.
+  if age>=duration-ROLL_BUFFER_STEPS:
+   if push("dodge") and snare==0: buffered="roll"
+   elif buffered=="":
+    if push("attack"): buffered="attack"
+    elif push("cast") and cast_cd<=duration-age: buffered="cast"
+ elif act!="" and age>=duration-6:
   # An unavailable dodge or throw should not displace a queued follow-up.
-  if push("dodge") and dodge_cd<=duration-age and snare==0: buffered="roll"
+  if push("dodge") and snare==0: buffered="roll"
   elif buffered=="":
    if push("attack"): buffered="attack"
    elif push("cast") and cast_cd<=duration-age: buffered="cast"
@@ -212,7 +224,7 @@ func knock(e,dist: float):
  e.p=slide(e.p,away.normalized()*dist)
 
 func hurt():
- if dev_health or damage==0 or immune>0 or (act=="roll" and age>=2 and age<11): return
+ if dev_health or damage==0 or immune>0 or (act=="roll" and age>=roll_immune_start() and age<=roll_immune_end()): return
  state.hp=maxi(0,state.hp-damage)
  immune=48
  shake=maxf(shake,4.0 if damage<15 else 6.5)
@@ -342,8 +354,14 @@ func tree_ai(e,d):
    e.ai="rest"
    e.t=0
    e.cd=125
- elif e.ai=="rest" and e.t>=75: e.ai="idle"
- elif d<=245 and e.cd==0 and clear_line(e.p,p) and can_warn(60): warn(e,60)
+  return
+ if e.ai=="rest":
+  if e.t>=75: e.ai="idle"
+  return
+ e.ai="idle"
+ if d>70.0:
+  approach(e,p,36)
+ if e.cd==0 and d<=245 and clear_line(e.p,p) and can_warn(60): warn(e,60)
 
 func crow(e,d):
  if e.ai=="warn":

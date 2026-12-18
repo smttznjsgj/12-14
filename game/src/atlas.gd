@@ -25,11 +25,11 @@ const SIGN_ALTERNATES = {
 }
 
 const UPGRADES={
- "dash_range":["长步","闪避距离 +18 像素"],
- "dash_cycle":["轻履","闪避冷却缩短"],
- "cast_range":["远斧","投斧距离增加，出手后仍能移动"],
- "cast_cycle":["快手","投斧接回后更快就绪"],
- "catch_guard":["护手","接回飞斧后短暂免伤"],
+ "dash_range":["长步","闪避距离增加"],
+ "dash_cycle":["轻履","闪避起手更早进入无敌"],
+ "cast_range":["远斧","投掷距离增加"],
+ "cast_cycle":["快手","接回后更快就绪"],
+ "catch_guard":["护手","接回后短暂免伤"],
 }
 
 static func gift_name(key)->String:
@@ -119,20 +119,20 @@ const ROOMS={
  "C1.S":{"name":"雪沟","next":"R1","note":"S14","cover":[["stump1",213,158,23],["snow_logs",368,238,29]]},
  "C1.01":{"name":"雪橇场","next":"C1.02","waves":["HH"],"cover":[["snow_rock",321,243,29]]},
  "C1.02":{"name":"林缘","next":"C2.M","waves":["HHH"],"note":"S2","cover":[["stump1",293,143,20],["snow_rock",384,259,25]],"fire":"F1"},
- "C2.M":{"name":"无人车站","next":"C2.01","scenery":"mill","observe":[["platform_note",257,173],["radio",430,235]],"beats":["platform"]},
+ "C2.M":{"name":"无人车站","next":"C2.01","observe":[["platform_note",257,173],["radio",430,235]],"beats":["platform"]},
  "C2.01":{"name":"井院","next":"C2.02","waves":["HHTC"],"note":"photo","cover":[["snow_logs",317,196,32]],"beats":["photo"]},
  "C2.02":{"name":"钟亭","next":"C3.01","waves":["HHCC"],"note":"radio","cover":[["snow_rock",276,155,21],["snow_logs",373,245,27]],"beats":["radio"],"fire":"F2","alt":"C2.G"},
- "C2.G":{"name":"雪橇工坊","next":"C3.01","alt":"C2.X","scenery":"shed","offers":["dash_range","dash_cycle"]},
+ "C2.G":{"name":"雪橇工坊","next":"C3.01","alt":"C2.X","offers":["dash_range","dash_cycle"]},
  "C2.X":{"name":"旧巷","next":"C3.01","waves":["AC"],"note":"mailbox","cover":[["rock",335,228,20]],"gift":"末斧扩大"},
  "C3.01":{"name":"倒屋","next":"C3.G","waves":["HHT","CC"],"note":"S6","cover":[["rock",258,142,21],["snow_rock",382,247,23]]},
- "C3.G":{"name":"拾遗小屋","next":"C3.02","scenery":"blue_home","offers":["cast_range","cast_cycle"]},
+ "C3.G":{"name":"拾遗小屋","next":"C3.02","offers":["cast_range","cast_cycle"]},
  "C3.02":{"name":"镜院","next":"C4.01","waves":["CC","HHT"],"note":"mirror","cover":[["rock",382,142,21],["snow_rock",258,247,23]],"beats":["mirror"],"fire":"F3","alt":"C3.X"},
  "C3.X":{"name":"倒悬庭院","next":"C4.01","waves":["AT"],"note":"S11","cover":[["stump2",296,212,20]],"gift":"回程增伤"},
  "C4.01":{"name":"柴棚","next":"C4.02","waves":["HHH","HCC"],"note":"broken","cover":[["logs",268,225,29],["logs",386,136,26]],"beats":["ruin","broken"]},
  "C4.02":{"name":"冷炉","next":"C4.M","waves":["TCC","HHT"],"note":"sleep","cover":[["snow_rock",340,181,29],["logs",239,259,24]],"beats":["logs","sleep"],"fire":"F4","alt":"C4.G"},
- "C4.G":{"name":"炉边藏室","next":"C4.M","alt":"C4.X","scenery":"stove","offers":["catch_guard","cast_cycle"]},
- "C4.M":{"name":"熄灯后的家","next":"C5.03","scenery":"burnt_home","observe":[["window",250,163],["stay",429,234]],"beats":["quiet_home"]},
- "C4.X":{"name":"记忆回廊","next":"C4.M","waves":["AHC"],"note":"ruin","cover":[["logs",317,241,26]],"gift":"闪避加快"},
+ "C4.G":{"name":"炉边藏室","next":"C4.M","alt":"C4.X","offers":["catch_guard","cast_cycle"]},
+ "C4.M":{"name":"熄灯后的家","next":"C5.03","observe":[["window",250,163],["stay",429,234]],"beats":["quiet_home"]},
+ "C4.X":{"name":"记忆回廊","next":"C4.M","waves":["AHC"],"note":"ruin","cover":[["logs",317,241,26]],"gift":"闪避收尾阶段无敌更久"},
  "C5.03":{"name":"暖窗","next":"C5.B","next_dir":"up","note":"S7","fire":"F5","beats":["stay"]},
  "C5.B":{"name":"永眠者"},
 }

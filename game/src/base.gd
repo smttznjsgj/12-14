@@ -78,7 +78,6 @@ var act=""
 var age=0
 var immune=0
 var snare=0
-var dodge_cd=0
 var eat_uid=""
 var shake=0.0
 var buffered=""
@@ -98,8 +97,9 @@ var end_text=""
 const WALK_SPEED=132.0
 const CLEAR_ROOM_SPEED=208.0
 const STEP_RATE=60.0
-const HEAT_DRAIN=8
-const HEAT_DRAIN_HUNGRY=11
+const HEAT_DRAIN=9
+const HEAT_DRAIN_HUNGRY=12
+const INVERTED_LEVELS=["C3.01","C3.X"]
 const FOOTSTEP_SPACING=22.0
 const FOOTSTEP_AGE=780
 var distance_since_step=0.0
@@ -248,6 +248,14 @@ func ray_end(start: Vector2, end: Vector2, padding: float=0.0)->Vector2:
 
 func effect(q,kind,life=20,power=1.0):
  sparks.append({"p":q,"k":kind,"left":life,"total":life,"power":power})
+
+func level_inverted(level: String)->bool:
+ return level in INVERTED_LEVELS
+
+func ui_inverted()->bool:
+ return mode=="play" and level_inverted(id)
+
+var world_invert=false
 
 func interaction_locked() -> bool:
  if mode!="play" or story!="" or menu!="": return true

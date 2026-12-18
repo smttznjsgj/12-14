@@ -47,6 +47,13 @@ func checkpoint(fire):
   saves=Archive.list_saves()
   message("篝火已保存",95)
   play("chime",-7)
+  var fire_pos=FIRE_POS
+  for s in spots:
+   if s.k==fire and not s.get("decor",false):
+    fire_pos=s.p
+    break
+  # A real successful write emits one soft save halo only; never a phase-style combat ring.
+  effect(fire_pos,"save_glow",48)
  else: message("未能保存进度，请在篝火旁重试")
 
 func resume_snap(i):
@@ -87,7 +94,6 @@ func enter(level,items=[], arrival={}):
  phase=0
  reset_action()
  immune=0
- dodge_cd=0
  snare=0
  heal_t=0
  shake=0.0
@@ -153,8 +159,6 @@ func enter(level,items=[], arrival={}):
   spots.append({"k":room.note,"p":Vector2(426,156) if id=="C1.00" else Vector2(196,135)})
  for note in room.get("observe",[]):
   spots.append({"k":note[0],"p":Vector2(note[1],note[2])})
- if room.has("scenery"):
-  spots.append({"k":room.scenery,"p":Vector2(316,131),"decor":true})
  for i in room.get("offers",[]).size():
   var upgrade=room.offers[i]
   spots.append({"k":"reward","p":Vector2(248+i*144,218),"upgrade":upgrade,"room":id})
@@ -163,8 +167,6 @@ func enter(level,items=[], arrival={}):
   barrier_progress=0
   play("root",-15,.74)
   queue_wave()
-  if id=="C1.01": message(key_label("attack")+" 连斩　"+key_label("cast")+" 投斧　"+key_label("dodge")+" 闪避",145)
-  if id=="C2.01": message("横移躲开冰刺，投斧截击雪鸦",108)
   if room.has("gift"): message("头犬会连扑两次",110)
  else:
   if room.has("fire") and state.fires.has(room.fire): p=FIRE_POS+Vector2(0,22)
@@ -331,8 +333,17 @@ func check_exit()->bool:
    return true
  return false
 
+func reward_state(spot: Dictionary)->String:
+ var rid=str(spot.get("room",id))
+ var claim_key="reward:"+rid
+ var chosen=str(state.facts.get(claim_key,""))
+ if chosen!="":
+  return "chosen" if str(spot.get("upgrade",""))==chosen else "gone"
+ if state.gifts.has(spot.get("upgrade","")): return "chosen"
+ return "available"
+
 func reward_available(spot: Dictionary)->bool:
- return not state.facts.has("reward:"+spot.get("room",id)) and not state.gifts.has(spot.upgrade)
+ return reward_state(spot)=="available"
 
 func focus_at():
  if interaction_locked(): return {}

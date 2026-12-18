@@ -17,8 +17,8 @@ app_version() {
 
 game_name=$(awk -F '"' '/^config\/name=/{print $2; exit}' game/project.godot)
 version=$(project_version game/project.godot)
-if [[ -z "$game_name" || ! "$version" =~ '^0\.0\.(0|[1-9][0-9]*)$' ]]; then
-  print -u2 '当前构建流程只接受 0.0.x 系列。'
+if [[ -z "$game_name" || ! "$version" =~ '^0\.[01]\.(0|[1-9][0-9]*)$' ]]; then
+  print -u2 '当前构建流程只接受 0.0.x / 0.1.x 系列。'
   exit 2
 fi
 
@@ -58,6 +58,54 @@ build_app() {
   fi
 }
 
+build_windows() {
+  local out_dir=$1
+  rm -rf "$out_dir"
+  mkdir -p "$out_dir"
+  "$engine" --headless --path game --export-release Windows "$out_dir/${game_name}-${version}.exe" > docs/export-Windows.log 2>&1 || {
+    tail -25 docs/export-Windows.log
+    return 1
+  }
+  if rg -n 'SCRIPT ERROR|^ERROR:' docs/export-Windows.log; then return 1; fi
+  if [[ ! -f "$out_dir/${game_name}-${version}.exe" || ! -f "$out_dir/${game_name}-${version}.pck" ]]; then
+    print -u2 'Windows 导出缺少 exe 或 pck。'
+    return 1
+  fi
+}
+
+make_zip() {
+  local base=$1 top=$2 out=$3
+  python3 - "$base" "$top" "$out" <<'PY'
+import os, shutil, stat, sys, zipfile
+base, top, out = sys.argv[1], sys.argv[2], sys.argv[3]
+src = os.path.join(base, top)
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    def add(path):
+        rel = os.path.relpath(path, base)
+        st = os.lstat(path)
+        if stat.S_ISLNK(st.st_mode):
+            zi = zipfile.ZipInfo(rel)
+            zi.create_system = 3
+            zi.external_attr = (st.st_mode & 0xFFFF) << 16
+            z.writestr(zi, os.readlink(path))
+            return
+        if stat.S_ISDIR(st.st_mode):
+            zi = zipfile.ZipInfo(rel.rstrip('/') + '/')
+            zi.create_system = 3
+            zi.external_attr = ((st.st_mode & 0xFFFF) << 16) | 0x10
+            z.writestr(zi, b'')
+            for name in sorted(os.listdir(path)):
+                add(os.path.join(path, name))
+            return
+        zi = zipfile.ZipInfo.from_file(path, rel)
+        zi.create_system = 3
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        with open(path, 'rb') as fsrc, z.open(zi, 'w') as fdst:
+            shutil.copyfileobj(fsrc, fdst)
+    add(src)
+PY
+}
+
 archive_version() {
   local archive="pack/$version"
   local archived_app="${game_name}-${version}.app"
@@ -87,7 +135,7 @@ archive_version() {
 
 if [[ "${1:-}" == "--next" ]]; then
   archive_version
-  next_version="0.0.$(( ${version##*.} + 1 ))"
+  next_version="${version%.*}.$(( ${version##*.} + 1 ))"
   sed "/^config\/version=/s/=.*/=\"$next_version\"/" game/project.godot > "$staging/project.godot"
   mv "$staging/project.godot" game/project.godot
   print -r -- "已备份到 pack/$version，本轮版本为 $next_version。"
@@ -112,7 +160,14 @@ for published_app in "${published_apps[@]}"; do
   codesign --verify --deep --strict "$archived_app"
 done
 
-build_app "$staging/$game_name.app"
+staged_app="$staging/${game_name}-${version}.app"
+build_app "$staged_app"
+win_dir="$staging/${game_name}-${version}-Windows-x64"
+build_windows "$win_dir"
+mac_zip="output/${game_name}-${version}-macOS.zip"
+win_zip="output/${game_name}-${version}-Windows-x64.zip"
+make_zip "$staging" "${game_name}-${version}.app" "$staging/macOS.zip"
+make_zip "$staging" "${game_name}-${version}-Windows-x64" "$staging/Windows-x64.zip"
 mkdir "$staging/previous"
 restore_published_apps() {
   local previous
@@ -130,8 +185,12 @@ for published_app in "${published_apps[@]}"; do
     exit 1
   fi
 done
-if ! mv "$staging/$game_name.app" "$app"; then
+if ! mv "$staged_app" "$app"; then
   restore_published_apps
   exit 1
 fi
+mv -f "$staging/macOS.zip" "$mac_zip"
+mv -f "$staging/Windows-x64.zip" "$win_zip"
 print -r -- "$app ($version)"
+print -r -- "$mac_zip"
+print -r -- "$win_zip"

@@ -6,8 +6,8 @@ const TITLE_TILTS=[-0.05,0.038,-0.03,0.045]
 const DEATH_BTN_RECT=Rect2(804,340,372,52)
 const UI_FONT=preload("res://fonts/NotoSansSC.otf")
 const UI_HEAD=preload("res://fonts/NotoSerifSC.otf")
-const MENU_TITLES={"pause":"暂　停","dead":"死亡","settings":"设　置","load":"篝火记录","keys":"键盘设置","developer":"开发者模式","mapping":"键位映射","confirm":"确认"}
-const LABELS={"left":"向左","right":"向右","up":"向上","down":"向下","attack":"连斩","cast":"回旋投斧","dodge":"闪避","eat":"进食","use":"交互"}
+const MENU_TITLES={"pause":"暂　停","dead":"死亡","settings":"设　置","load":"篝火记录","keys":"键盘设置","developer":"开发者模式","confirm":"确认"}
+const LABELS={"left":"向左","right":"向右","up":"向上","down":"向下","attack":"攻击","cast":"投掷","dodge":"闪避","eat":"进食","use":"交互"}
 const SETTINGS={"music":"音乐音量","fx":"环境与音效","full":"全屏显示","calm":"减弱动态","large":"大号字幕","contrast":"高对比预警","repeat":"按住连续挥斧","captions":"环境字幕"}
 var cursor=0
 var stack=[]
@@ -104,11 +104,8 @@ func rebuild_menu():
    menu_keys.append_array(["defaults","back"])
    menu_labels.append_array(["恢复默认","返回"])
   "developer":
-   menu_keys=["dev_health","dev_damage","mapping","back"]
-   menu_labels=["无限血量   "+("开" if dev_health else "关"),"无限伤害   "+("开" if dev_damage else "关"),"键位映射","返回"]
-  "mapping":
-   menu_keys=["back"]
-   menu_labels=["返回"]
+   menu_keys=["dev_health","dev_damage","back"]
+   menu_labels=["无限血量","无限伤害","返回"]
   "confirm":
    menu_keys=["back","yes"]
    menu_labels=["取消","确定"]
@@ -229,7 +226,7 @@ func choose(key):
   "fresh":
    stack.clear()
    fresh()
-  "load","settings","keys","developer","mapping": submenu(key)
+  "load","settings","keys","developer": submenu(key)
   "dev_health":
    dev_health=not dev_health
    if dev_health and mode=="play": state.hp=100
@@ -263,16 +260,22 @@ func choose(key):
 
 func menu_panel_rect() -> Rect2:
  var n=menu_keys.size()
- if menu in ["settings","keys"]:
+ if menu=="settings":
+  var maxw=0.0
+  for label in menu_labels:
+   maxw=maxf(maxw,UI_FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x)
+  var w=clampf(maxw+170.0,520.0,680.0)
+  var row_h=38.0
+  var gap=9.0
+  var h=66.0+n*row_h+maxi(0,n-1)*gap+28.0
+  return Rect2(640.0-w*.5,maxf(20.0,(720.0-h)*.5),w,h)
+ if menu=="keys":
   var maxw=0.0
   for label in menu_labels:
    maxw=maxf(maxw,UI_FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x)
   var w=clampf(maxw+196.0,820.0,980.0)
-  var foot=54.0 if menu=="keys" else 8.0
-  var h=64.0+n*40.0+foot+30.0
+  var h=64.0+n*40.0+54.0+30.0
   return Rect2(640.0-w*.5,maxf(18.0,(720.0-h)*.5),w,h)
- if menu=="mapping":
-  return Rect2(170,98,940,524)
  if menu=="confirm":
   return Rect2(300,196,680,328)
  if menu=="load":
@@ -282,9 +285,9 @@ func menu_panel_rect() -> Rect2:
  if menu=="dead":
   return Rect2(804,330,372,54+maxi(1,n)*60.0)
  if menu=="developer":
-  return Rect2(270,196,740,330)
+  return Rect2(300,174,680,360)
  if menu=="pause":
-  return Rect2(250,132,780,470)
+  return Rect2(344,170,592,380)
  var h=clampf(200.0+n*60.0,360.0,600.0)
  return Rect2(640.0-380.0,(720.0-h)*.5,760, h)
 
@@ -303,12 +306,26 @@ func item_rect(i):
   var gap=26.0
   var x=p.get_center().x-(w*2.0+gap)*.5+i*(w+gap)
   return Rect2(x,p.end.y-94.0,w,52.0)
- if menu=="mapping":
+ if menu=="settings":
   var p=menu_panel_rect()
-  return Rect2(p.get_center().x-140.0,p.end.y-68.0,280,46)
+  var row_w=minf(p.size.x-96.0,420.0)
+  var row_h=38.0
+  var gap=9.0
+  var y=p.position.y+66.0+i*(row_h+gap)
+  return Rect2(p.get_center().x-row_w*.5,y,row_w,row_h)
+ if menu=="developer":
+  var p=menu_panel_rect()
+  if i<2:
+   return Rect2(p.get_center().x-260.0,p.position.y+50.0+i*82.0,520.0,66.0)
+  return Rect2(p.get_center().x-110.0,p.end.y-72.0,220.0,46.0)
+ if menu=="pause":
+  var p=menu_panel_rect()
+  var row_h=50.0
+  var gap=6.0
+  return Rect2(p.get_center().x-160.0,p.position.y+64.0+i*(row_h+gap),320.0,row_h)
  var p=menu_panel_rect()
- var long=menu in ["settings","keys"]
- var slim=menu in ["load","developer"]
+ var long=menu=="keys"
+ var slim=menu=="load"
  var row_h=40.0 if long else (46.0 if slim else 52.0)
  var gap=0.0 if long else 6.0
  var row_w=p.size.x-(120.0 if long else 180.0)
@@ -420,15 +437,14 @@ func _input(event):
   else: pause_game()
   return
  var click=mouse and event.button_index==MOUSE_BUTTON_LEFT
- if click and DEV_BUTTON.has_point(event.position):
+ if click and DEV_BUTTON.has_point(event.position) and (menu=="developer" or developer_button_visible()):
   if menu=="developer":
    go_back()
    return
-  if developer_button_visible():
-   buffered=""
-   submenu("developer")
-   play("turn",-10)
-   return
+  buffered=""
+  submenu("developer")
+  play("turn",-10)
+  return
  var ok=code in [KEY_ENTER,KEY_KP_ENTER,binds.use] or btn==JOY_BUTTON_A
  if menu!="":
   if click:
@@ -441,6 +457,8 @@ func _input(event):
   elif code in [KEY_DOWN,binds.down] or btn==JOY_BUTTON_DPAD_DOWN: nav(1)
   elif menu=="settings" and SETTINGS.has(menu_keys[cursor]) and (code in [KEY_LEFT,KEY_RIGHT] or btn in [JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]):
    change_setting(menu_keys[cursor],-1 if code==KEY_LEFT or btn==JOY_BUTTON_DPAD_LEFT else 1)
+  elif menu=="developer" and menu_keys[cursor] in ["dev_health","dev_damage"] and (code in [KEY_LEFT,KEY_RIGHT] or btn in [JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]):
+   choose(menu_keys[cursor])
   elif ok or code==KEY_SPACE: accept_input()
   return
  if story!="" or mode!="play":
@@ -454,7 +472,7 @@ func _input(event):
    if action in ["attack","cast"]: mouse_aim=mouse
 
 func developer_button_visible()->bool:
- return menu=="title" or (mode=="play" and menu=="" and story=="")
+ return mode=="play" and menu=="" and story==""
 
 func tick_game():
  frame+=1

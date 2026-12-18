@@ -1,3 +1,61 @@
+# 《长冬》0.1.1 交接
+
+## 本轮改动与依据
+
+按用户明确要求进入 **0.1.1** 系列开发。开发前已将 0.0.10 工程与签名应用（`output/长冬-0.0.10.app`）完整归档至 `pack/0.0.10/`，再一次性将工程版本设为 `0.1.1`；旧 0.0.10 备份与历史 pack 目录均保留。本轮只做代码、静态检查、导出签名与压缩包核对，未启动游戏、未做冒烟/截图回归/测试脚本，未提交/推送。
+
+- **开始页**（`game/src/main.gd`）：删除英文副标题 `THE ENDLESS WINTER`，只保留 `ui_calligraphy` 中文书法「长冬」；`draw_title_sign()` 改为在路牌内框用 `HORIZONTAL_ALIGNMENT_CENTER` 按整框宽度水平居中，并用 `ascent/descent` 公式垂直居中，四个按钮文字上下左右均居中；保留原倾斜、按压和命中逻辑。
+- **设置页**（`game/src/menus.gd`）：`menu_panel_rect()` 为 `settings` 单独设置窄纸面：宽度 `clamp(maxw+170, 520, 680)`（实际 520），行高 38、行距 9，`item_rect()` 按钮宽 420 居中并留出间距；11 行内容与底部留白居中排布。`keys` 键盘设置页仍用原宽布局分支。
+- **开发者模式开关**（`game/src/menus.gd`、`game/src/main.gd`）：`MENU_TITLES`、`rebuild_menu()`、`choose()`、`menu_panel_rect()`、`item_rect()`、`menu_art()` 移除全部 `mapping`/键位映射入口与 `mapping_table()`；开发者菜单仅保留 `dev_health`、`dev_damage` 两项加返回导航。新 `draw_developer_switch()` 以纸面槽轨 + 滑块开关绘制，开/关滑块位置与暖色状态文字区分；整行即绘制/点击矩形，支持点击、确认键、左右方向键与手柄切换。
+- **倒置房间修正**（`game/src/world.gd`、`game/src/main.gd`、`game/src/hud.gd`）：`C3.01`/`C3.X` 的 `world_invert` 仅用于地景、建筑、怪物、物品、飞斧、掉落、特效、通道栅栏/藤蔓等世界元素；`draw_hero()`、`draw_action()` 恢复正向，使主角及所有人物类角色正立；`draw_world_bar()` 与 `ui_marker("ui_search")` 恢复/保持正向；`main.gd` 的文字、图片、九宫格、进度条、读牌插图/文字、对白、菜单全部恢复正常正向（`draw_ui_region` 不再翻转）。仅 `hud.gd` 左上状态卡片与 `main.gd` 的 `room_hud()` 右上房间名牌卡片各自整卡垂直翻倒（含卡内图标与文字），click/hit 矩形不变；邻房预览仍按目标房状态应用倒置。
+- **版本与双端打包**（`game/project.godot`、`game/export_presets.cfg`、`tools/build.command`）：版本 `0.1.1`；新增 Windows Desktop x86_64 导出预设（`binary_format/embed_pck=false`，生成同名 exe+pck）。`build.command` 接受 0.0.x/0.1.x 系列，保留 0.0.10 发布校验与 pack 归档流程；默认构建完成 `--import`/`--check-only`/macOS 导出/签名校验/Windows 导出后，使用内嵌 Python `zipfile`（UTF-8 文件名标志、保留权限与符号链接、不写 `__MACOSX`/`.DS_Store`）生成 `output/长冬-0.1.1-macOS.zip`（根为 `长冬-0.1.1.app`）与 `output/长冬-0.1.1-Windows-x64.zip`（根为 `长冬-0.1.1-Windows-x64/`，含 exe 与 pck）。
+
+## 静态验收与构建
+
+- `zsh tools/build.command` 成功：`docs/static.log`、`docs/import.log`、`docs/export-macOS.log`、`docs/export-Windows.log` 无 `SCRIPT ERROR`/`ERROR`。
+- `output/长冬-0.1.1.app` 的 `CFBundleShortVersionString=0.1.1`，`codesign --verify --deep --strict` 通过；Mac 与 Windows 压缩包均通过 `unzip -tq` 校验；解压 Windows 包确认 `.exe` 为 PE32+ x86-64 GUI 程序及同名 `.pck`（约 77 MB）。
+- `pack/0.0.10/` 保留 0.0.10 源码快照与签名应用，版本仍为 0.0.10。
+- 未执行：游戏启动（含 headless 游戏进程）、冒烟、截图回归、测试脚本、提交/标签/推送。
+
+## 剩余风险
+
+- 按用户要求未实机运行，1.1 开始页居中文案、窄设置页、开发者开关外观与倒置房间的观感需用户实机确认；Windows 包由同版本 Godot 4.7.2 Windows x64 模板导出，未在 Windows 实机启动。
+- 倒置房间仅左上状态卡与右上房间名牌翻倒，其余文字/人物正向；如后续新增倒置房间，需在 `base.gd` 的 `INVERTED_LEVELS` 中登记。
+- `hud_card.gd`/`hud_card.gd.uid` 为 0.0.10 起新增源码文件，未纳入任何提交；本轮未执行 Git 提交、标签或推送。
+
+---
+
+# 《长冬》0.0.10 交接
+
+## 本轮改动与依据
+
+本轮按用户 0.0.10 迭代指令完成全部实现与本地 macOS 打包；先行执行 `zsh tools/build.command --next` 将 0.0.9 工程与签名应用归档至 `pack/0.0.9/`，版本仅升一次至 `0.0.10`。按要求本轮未启动游戏、未做冒烟/截图回归/测试脚本，仅做编辑器资源导入、纯语法检查、静态核对与导出签名检查。
+
+- **暂停界面**（`game/src/menus.gd`、`game/src/main.gd`）：暂停纸面由 780 收至 592×380，水平垂直居中；五个原选项按钮改为 320×50、行距 6，沿用 `ui_panel`/`ui_btn_*` 贴图与标题牌；`item_rect()` 同时驱动绘制与点击命中，`menu_item_hit` 与鼠标悬停一致。设置与键盘设置页仍走原自适应宽度分支（820–980/940 等）未改。
+- **提示清理**（`game/src/main.gd`、`game/src/journey.gd`、`game/src/menus.gd`）：删除暂停底部、雪橇场入场与井院入场（`C2.01`「横移躲开冰刺，投斧截击雪鸦」）战斗操作提示；左下常驻动作名删除，仅保留 30×30 小斧图标与 96×16 细冷却条，闪避不再有冷却条；键位页与键位映射功能名改为「攻击」「投掷」「闪避」。主菜单选择/确认提示删除，`developer_button_visible()` 不再包含 title，`DEV_BUTTON` 热区仅在局内/开发者页生效；局内按钮与暂停菜单开发者入口保留。
+- **闪避与奖励**（`game/src/combat.gd`、`game/src/base.gd`、`game/src/journey.gd`、`game/src/atlas.gd`）：`DUR.roll=12` 与位移同界，去掉僵直与 `dodge_cd`/`roll_cooldown()`；同一步恢复移动或响应新闪避；收尾 3 步（`ROLL_BUFFER_STEPS`）内新按下可缓存新闪避、攻击或投掷（新闪避优先，攻击/投掷仍遵守 `axe.is_empty()` 与 `cast_cd` 就绪条件），按住不连发，转场/死亡/受击经 `reset_action()` 清缓冲。`roll_speed()` 保留 4.0/5.5；基础无敌步龄 [2,10]，`roll_immune_start()`/`roll_immune_end()` 让轻履把起点提前到 1、C4.X 把终点延长到 11，同时拥有为 [1,11]，age 0 仍可受击。`UPGRADES` 与 C4.X 文案分别为「闪避起手更早进入无敌」「闪避收尾阶段无敌更久」（质性描述，无像素/数值）。
+- **接回冷却**（`game/src/combat.gd`）：`throw_cooldown()` 基础 72→60 步（1.0 秒），快手仍 48 步；飞行与回程逻辑未改。
+- **左上 HUD**（`game/src/hud.gd`、`game/src/hud_card.gd`）：左上生命/寒冷/肉卡片改在透明 `SubViewport`（2× 超采样）中先由 `hud_card.gd` 内部合成完整不透明卡片，再由 `hud.gd` 用 `STATUS_SCALE=0.90`、`STATUS_ALPHA=0.90` 一次性缩放叠加，作为独立透明整体避免纸面/图标/文字/进度条重叠处逐层 0.9 叠加后接近不透明；首领条仍在 `hud.gd` 单独以原尺寸原 alpha 绘制，敌人血条与右上房间牌不受影响。
+- **逐房外围布景**（`game/src/world.gd`、`game/src/atlas.gd`）：重写 `ROOM_SCENERY`，移除旧 `scenery` 点，20 房各自配置主题外围布景与专用绘制：醒点疏桦+逆行脚印、雪沟侧坡积雪、雪橇场低雪橇+局部滑痕、林缘四周簇生林带、无人车站站台沿/轨道+带钟站房、井院水井+低围栏、钟亭独立亭钟、雪橇工坊工棚+雪橇、旧巷错落屋檐、倒屋倒置剪影、拾遗小屋蓝窗檐廊、镜院对称门亭+呼应小景、倒悬庭院悬挂亭檐、柴棚+成组木垛、冷炉烟囱+冷霜晕、炉边藏室暖暗炉墙+炉子、熄灯后的家暗窗+门廊、记忆回廊断续窗影、暖窗唯一暖光、永眠者仅上沿淡林影。醒点/雪橇场/林缘树木重新按四边错落簇生排布，取消底部规则树列；`draw_passage` 为每条连接通道两侧用 `arch_fence` 拼出围栏路缘；竖直通道藤蔓保持正放。旧切片仅复用 `birchland12`、`settlement4/6`、`village5`；未改碰撞数值、未加载玻璃砖、未引入假宝箱/假斧头；邻房预览共用同一 `courtyard_scenery` 与奖励箱状态绘制。
+- **补充战斗与界面调整（同轮 0.0.10）**：`combat.gd` 的白桦寄生者 `tree_ai()` 在非预警/非休息阶段以 36 px/s 缓慢 `approach()` 接近玩家；`world.gd` 的 `warning_band()` 改为 `halo`+`fx_arrow`+`fx_glow`+`fx_claw`+`fx_warn` 特效组合，移除矩形多边形与描边线；`base.gd` 体温消耗 `HEAT_DRAIN/HEAT_DRAIN_HUNGRY` 8/11→9/12（32.4/43.2 每分钟）；`main.gd` 左下恢复冲刺指示（`fx_arrow` 图标+96×16 细条，冲刺中按剩余位移进度显示）。`C3.01` 与 `C3.X` 通过 `level_inverted()`/`ui_inverted()`/`world_invert` 整房垂直翻倒：`sprite_texture`、`draw_hero`、`draw_action`、`draw_centered`、`draw_world_bar`、`draw_sole`、栅栏/藤蔓/通道与 `hud.gd`、`main.gd` 的 UI 绘制（文字、图片、九宫格、进度条、读牌插图、过场立绘）均在原位翻转，点击/碰撞几何不变；邻房预览与入口通道按各自房间状态切换。
+- **两箱选一**（`game/src/journey.gd`、`game/src/world.gd`）：新增 `reward_state()` 返回 available/chosen/gone；选中后仅选中箱保留打开图，未选箱 `draw_spot` 直接返回，不绘制图/光/星标/搜索，焦点、点击、说明卡、重进/旧存档与邻房预览一致隐藏；旧存档以 `state.facts["reward:"+room]` 与 `state.gifts` 兼容判断，存档结构未改。
+- **篝火保存**（`game/src/journey.gd`、`game/src/world.gd`）：`draw_spot` 篝火分支原先 `state.fires.has(k)` 后持续绘制的 `draw_arc(...)` 硬圈已删除；保存成功不使用 `phase` 类环形火花，`phase` 环形分支仅保留给 `combat.gd` 首领阶段切换。`checkpoint()` 仅在 `Archive.write_file(snap)` 真正成功后按真实篝火点触发 `effect(fire_pos,"save_glow",48)`；`surroundings()` 的 `save_glow` 分支只画柔暖扩散淡出的 `halo`/`fx_glow`（不调用 `draw_fx_ring`），`prefs.calm` 时扩散范围 ×0.58；其他战斗/预警环、存档流程与 `rooms.sav`/`rooms.prev` v4 保留。
+
+## 静态验收与构建
+
+- 脚本解析：`zsh tools/build.command` 内逐脚本 `--check-only` 通过，`docs/static.log`、`docs/import.log`、`docs/export-macOS.log` 无 `SCRIPT ERROR`/`ERROR`。
+- 布景静态核对：按房间表/通道/出生点/交互点/HUD 区域核对所有 `ROOM_SCENERY` 条目，未发现会被 `near_opening`/`scenery_near_spawn` 过滤的条目，未发现与出生、HUD、交互点、通道明显重叠；邻房预览与当前房共用绘制。
+- 导出与签名：`output/长冬-0.0.10.app`，`CFBundleShortVersionString=0.0.10`，`codesign --verify --deep --strict` 通过；`pack/0.0.9/` 保留 0.0.9 源码与签名应用。
+- 未执行：游戏启动（含 headless 游戏进程）、冒烟、截图回归、测试脚本、提交/标签/推送，均按本轮指令跳过。
+
+## 剩余风险
+
+- 按用户要求未运行游戏，暂停面板视觉比例、各房布景实际观感与文字溢出需由用户实机确认；旧分片与新建筑画风混用已在主题上区分，若需统一可后续替换为同风格重绘。
+- 轻履与 C4.X 分别调整闪避无敌起点与终点：单独轻履为 [1,10]、单独 C4.X 为 [2,11]、同时拥有为 [1,11]，age 0 始终可受击，两项均有效且不封顶抵消。
+- 布景代码中使用代码绘制的站台/轨道、檐廊、炉墙与窗影为静态几何与现有贴图组合，未做运行时抗锯齿/遮挡实测。
+
+---
+
 # 《长冬》0.0.9 交接
 
 ## 第六批 · 死亡画面与新主菜单（同轮 0.0.9）

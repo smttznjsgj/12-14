@@ -10,12 +10,9 @@ const BAR_INNER=Rect2(18.0/763.0,19.0/139.0,728.0/763.0,101.0/139.0)
 const font=preload("res://fonts/NotoSansSC.otf")
 const heading=preload("res://fonts/NotoSerifSC.otf")
 @onready var hud=$Interface/Hud
-var roman=SystemFont.new()
 
 func _ready():
  dialogue_timer.timeout.connect(play_next_dialogue)
- roman.font_names=PackedStringArray(["Baskerville","Georgia","Times New Roman"])
- roman.fallbacks=[heading]
  load_art()
  start_sound()
  setup()
@@ -65,6 +62,9 @@ func fit_size(s,maxw,start,min_size,style=null,size_step=1):
 
 func img(k,x,y,w,h,c=Color.WHITE):
  overlay.draw_texture_rect(art[k],Rect2(x,y,w,h),false,c)
+
+func draw_ui_region(tex: Texture2D,rect: Rect2,src: Rect2,tint: Color=Color.WHITE):
+ overlay.draw_texture_rect_region(tex,rect,src,tint)
 
 func draw_three(k,rect,tint=Color.WHITE,cap_frac=0.105):
  var tex: Texture2D=art[k]
@@ -155,9 +155,6 @@ func title_art():
  var cw=342.0
  var ch=cw*float(art["ui_calligraphy"].get_height())/float(art["ui_calligraphy"].get_width())
  img("ui_calligraphy",984.0-cw*.5,100.0-ch*.5,cw,ch)
- var sub="T H E   E N D L E S S   W I N T E R"
- text_c(sub,984,204,15,Color("4a3022"),roman)
- text_l("十字键   选择      A   确认" if pad else "↑ ↓   选择      回车   确认",32,680,16,Color("452e21"))
  text_l(str(ProjectSettings.get_setting("application/config/version")),32,706,15,Color("594031"))
 
 func draw_title_sign(i,rect):
@@ -174,7 +171,8 @@ func draw_title_sign(i,rect):
  var col=Color("291911") if not is_disabled else Color("4f3c2d")
  var tsize=27 if (cursor==i and not is_disabled) else 25
  var lsize=fit_size(label,rect.size.x-58.0,tsize,16,heading)
- text_c(label,0,0,lsize,col,heading)
+ var baseline=local.get_center().y+(heading.get_ascent(lsize)-heading.get_descent(lsize))*.5
+ overlay.draw_string(heading,Vector2(round(local.position.x),round(baseline)),label,HORIZONTAL_ALIGNMENT_CENTER,round(local.size.x),lsize,col)
  overlay.draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
 func menu_art():
@@ -194,7 +192,7 @@ func menu_art():
   if menu=="dead":
    title_words="倒下了" if state.get("hp",0)==0 else "体温耗尽"
   var icon=""
-  if menu in ["settings","keys","mapping","developer"]: icon="ui_key_settings"
+  if menu in ["settings","keys","developer"]: icon="ui_key_settings"
   elif menu=="load": icon="ui_search"
   var title_cx=plaque.get_center().x
   var tsize=30
@@ -211,19 +209,18 @@ func menu_art():
   if menu=="confirm":
    var psize=fit_size(prompt_key,p.size.x-110.0,25,18)
    text_c(prompt_key,p.get_center().x,p.position.y+106.0,psize,PAPER_INK)
-  if menu=="pause" and chapter>0:
-   var line=key_label("attack")+"  连斩     "+key_label("cast")+"  投斧     "+key_label("eat")+"  进食     "+key_label("use")+"  交互"
-   var lsize=fit_size(line,p.size.x-110.0,17,14)
-   text_c(line,p.get_center().x,p.end.y-44.0,lsize,PAPER_SOFT)
   if menu=="developer":
-   text_c("无限血量只保护生命值，体温照常结算。",p.get_center().x,p.position.y+282.0,18,PAPER_SOFT)
+   text_c("无限血量只保护生命值，体温照常结算。",p.get_center().x,p.end.y-112.0,17,PAPER_SOFT)
   if menu=="keys":
    text_c("按下新键可替换，重复按键会互换",p.get_center().x,p.end.y-32.0,16,PAPER_SOFT)
-  if menu=="mapping": mapping_table()
  for i in menu_keys.size():
   var rect=item_rect(i)
   var is_disabled=disabled(i)
   var active=cursor==i and not is_disabled
+  if menu=="developer" and menu_keys[i] in ["dev_health","dev_damage"]:
+   var on=dev_health if menu_keys[i]=="dev_health" else dev_damage
+   draw_developer_switch(rect,menu_labels[i],on,active)
+   continue
   var bg="ui_btn_focus" if active else "ui_btn_normal"
   var tint=Color.WHITE if not is_disabled else Color(.82,.79,.74,.86)
   draw_three(bg,rect,tint)
@@ -234,7 +231,7 @@ func menu_art():
    var lsize=fit_size(label,rect.size.x-46.0,tsize,19,heading)
    text_c(label,rect.get_center().x,rect.get_center().y,lsize,col,heading)
   else:
-   var size=21 if menu in ["settings","keys","developer","mapping"] else (20 if menu=="load" else 23)
+   var size=21 if menu in ["settings","keys","developer"] else (20 if menu=="load" else 23)
    if menu=="load":
     var ih=22.0
     var iw=ih*float(art["ui_locator"].get_width())/float(art["ui_locator"].get_height())
@@ -255,6 +252,16 @@ func menu_art():
   text_c("重新绑定按键",640,plq.get_center().y,26,PAPER_INK,heading)
   text_c("为「"+LABELS[remap]+"」按下新的按键",640,rp.position.y+92,24,PAPER_INK)
   text_c("Esc   取消",640,rp.position.y+144,19,PAPER_RUST)
+
+func draw_developer_switch(rect: Rect2,label: String,on: bool,active: bool):
+ var bg="ui_btn_focus" if active else "ui_btn_normal"
+ draw_three(bg,rect)
+ text_l(label,rect.position.x+38.0,rect.get_center().y,22,PAPER_INK)
+ var track=Rect2(rect.end.x-150.0,rect.get_center().y-18.0,88.0,36.0)
+ draw_three("ui_btn_normal",track,Color(.74,.68,.60,.95) if not on else Color(.9,.8,.58,.96))
+ var knob=Rect2(track.position.x+(46.0 if on else 4.0),track.position.y+4.0,38.0,28.0)
+ draw_three("ui_btn_focus" if on else "ui_btn_normal",knob)
+ text_c("开" if on else "关",rect.end.x-30.0,rect.get_center().y,19,PAPER_RUST if on else PAPER_MUTED,heading)
 
 func ribbon(s,y=608,large=false):
  var size=32 if large else 27
@@ -283,6 +290,7 @@ func ribbon(s,y=608,large=false):
 func update_hud():
  hud.visible=mode=="play" and story=="" and chapter>0
  if hud.visible:
+  hud.inverted=ui_inverted()
   hud.display(state,boss if phase>0 else {},how_cold(),heal_t>0,key_label("eat"),loot.size())
 
 func prompt_geometry() -> Dictionary:
@@ -508,7 +516,7 @@ func reading_tag():
   var texture=art.visions
   var size=texture.get_size()*.5
   var cell=Vector2(reading_illustration%2,int(reading_illustration/2))*size
-  overlay.draw_texture_rect_region(texture,Rect2(cx-art_w*.5,cursor,art_w,art_h),Rect2(cell,size))
+  draw_ui_region(texture,Rect2(cx-art_w*.5,cursor,art_w,art_h),Rect2(cell,size))
   cursor+=art_h+12.0
  for i in lines.size():
   text_c(lines[i],cx,cursor+body_size*.5+i*(body_size+line_gap),body_size,PAPER_INK)
@@ -530,7 +538,7 @@ func cutscene():
    var sz=tex.get_size()*.5
    var slice=scenes[story]
    var src=Rect2(Vector2(slice%2,int(slice/2))*sz,sz)
-   overlay.draw_texture_rect_region(tex,Rect2(0,0,1280,720),src,Color(1,1,1,minf(1,t/25.0)))
+   draw_ui_region(tex,Rect2(0,0,1280,720),src,Color(1,1,1,minf(1,t/25.0)))
   else: shade(.17)
   ribbon(Book.FACTS[story][1],582,true)
   skip=true
@@ -643,9 +651,18 @@ func room_hud():
  var tw=heading.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,tsize).x
  var w=clampf(tw+iw+62.0,196.0,436.0)
  var rect=Rect2(1254.0-w,12.0,w,48.0)
- draw_three("ui_btn_title",rect)
- img("ui_locator",rect.position.x+18.0,rect.get_center().y-ih*.5,iw,ih)
- text_c(label,rect.position.x+18.0+iw+10.0+(w-18.0-iw-10.0-24.0)*.5,rect.get_center().y,tsize,PAPER_INK,heading)
+ if ui_inverted():
+  var center=rect.get_center()
+  var local=Rect2(rect.position-center,rect.size)
+  overlay.draw_set_transform(center,0.0,Vector2(1.0,-1.0))
+  draw_three("ui_btn_title",local)
+  img("ui_locator",local.position.x+18.0,local.get_center().y-ih*.5,iw,ih)
+  text_c(label,local.position.x+18.0+iw+10.0+(w-18.0-iw-10.0-24.0)*.5,local.get_center().y,tsize,PAPER_INK,heading)
+  overlay.draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+ else:
+  draw_three("ui_btn_title",rect)
+  img("ui_locator",rect.position.x+18.0,rect.get_center().y-ih*.5,iw,ih)
+  text_c(label,rect.position.x+18.0+iw+10.0+(w-18.0-iw-10.0-24.0)*.5,rect.get_center().y,tsize,PAPER_INK,heading)
  if not state.gifts.is_empty():
   var perks=PackedStringArray()
   for key in state.gifts: perks.append(Book.gift_name(key))
@@ -655,19 +672,15 @@ func room_hud():
   draw_three("ui_btn_normal",grect)
   text_c(gift_text,grect.get_center().x,grect.get_center().y,16,PAPER_SOFT)
  if id not in ["C1.00","C1.S","C5.03"]:
-  for i in 2:
-   var key="cast" if i==0 else "dodge"
-   var cd=cast_cd if i==0 else dodge_cd
-   var total=throw_cooldown() if i==0 else roll_cooldown()
-   var ready=1.0-float(cd)/total
-   if i==0 and not axe.is_empty(): ready=0.0
-   var chip=Rect2(24.0+i*162.0,650.0,154.0,54.0)
-   draw_three("ui_btn_normal",chip)
-   var words=key_label(key)+("  投斧" if i==0 else "  闪避")
-   var sz=fit_size(words,chip.size.x-26.0,17,12)
-   text_c(words,chip.get_center().x,chip.position.y+17.0,sz,PAPER_INK if ready>=1.0 else PAPER_MUTED)
-   var br=Rect2(chip.position.x+16.0,chip.position.y+29.0,chip.size.x-32.0,20.0)
-   draw_bar_progress("ui_bar_heart_frame","ui_bar_cd_fill",br,ready)
+  var ready=1.0-float(cast_cd)/float(throw_cooldown())
+  if not axe.is_empty(): ready=0.0
+  img("item_axe",24.0,674.0,30.0,30.0)
+  draw_bar_progress("ui_bar_heart_frame","ui_bar_cd_fill",Rect2(62.0,681.0,96.0,16.0),ready)
+  var dash_ready=1.0
+  if act=="roll":
+   dash_ready=clampf(1.0-float(age)/float(DUR.get("roll",12)),0.0,1.0)
+  img("fx_arrow",184.0,674.0,30.0,30.0,Color(1,1,1,.96))
+  draw_bar_progress("ui_bar_heart_frame","ui_bar_cd_fill",Rect2(222.0,681.0,96.0,16.0),dash_ready)
  if phase==0:
   for g in gates:
    var dest=Book.ROOMS.get(g.dest,{})
@@ -706,30 +719,4 @@ func room_hud():
    text_c(reward[0],card.get_center().x,card.position.y+19.0,18,PAPER_RUST,heading)
    text_c(reward[1],card.get_center().x,card.position.y+38.0,15,PAPER_INK)
 
-func mapping_table():
- var p=menu_panel_rect()
- var directions=PackedStringArray()
- for key in ["up","left","down","right"]:
-  directions.append(OS.get_keycode_string(binds[key]))
- var movement="/".join(directions)
- var rows=[
-  ["移动",movement+" 或方向键","左摇杆／十字键"],
-  ["连斩",OS.get_keycode_string(binds.attack)+"／左键","X"],
-  ["回旋投斧",OS.get_keycode_string(binds.cast)+"／右键","RT"],
-  ["瞄准","鼠标指向","右摇杆"],
-  ["闪避",OS.get_keycode_string(binds.dodge),"B"],
-  ["就地进食",OS.get_keycode_string(binds.eat),"Y"],
-  ["调查、领奖、保存",OS.get_keycode_string(binds.use),"A"],
-  ["暂停","Esc","Start"],
- ]
- var top=p.position.y+86.0
- var row_h=40.0
- for i in rows.size():
-  var y=top+i*row_h
-  overlay.draw_line(Vector2(p.position.x+64.0,y+18.0),Vector2(p.end.x-64.0,y+18.0),Color(PAPER_RUST,.24),1.2,true)
-  var s0=fit_size(rows[i][0],210.0,20,15)
-  var s1=fit_size(rows[i][1],250.0,19,14)
-  var s2=fit_size(rows[i][2],150.0,18,13)
-  text_l(rows[i][0],p.position.x+78.0,y,s0,PAPER_INK)
-  text_c(rows[i][1],p.position.x+520.0,y,s1,PAPER_RUST)
-  text_c(rows[i][2],p.position.x+778.0,y,s2,PAPER_MUTED)
+
